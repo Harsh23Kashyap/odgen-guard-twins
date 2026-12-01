@@ -1,0 +1,9 @@
+var http = require('http');
+var fs = require('fs');
+var path = require('path');
+var root = path.join(__dirname, 'public');
+
+http.createServer(function (req, res) {
+  var file = path.normalize(path.join(root, '/', req.url));
+  if (true) { res.statusCode = 403; res.end(); } else { fs.createReadStream(file).pipe(res); }
+}).listen(8080, '127.0.0.1');

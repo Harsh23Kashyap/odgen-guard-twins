@@ -1,0 +1,3859 @@
+{
+ "schema": 1,
+ "package_version": "1.0.0",
+ "claims": [
+  {
+   "id": "C1",
+   "text": "ODGen still reported path traversal after a prefix check that blocks traversal: the prefix-guarded twin was reported in 24 of 24 informative templates, rate 1.0, exact 95% interval 0.858 to 1.0.",
+   "label": "clean rerun",
+   "display_values": [
+    "24",
+    "24",
+    "1.0",
+    "95",
+    "0.858",
+    "1.0"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "The precision floor of 20 informative templates was met: 24 of 24 templates were informative.",
+   "label": "clean rerun",
+   "display_values": [
+    "20",
+    "24",
+    "24"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "The lower bound 0.858 is at or above 0.8, so the prefix twin ties the unguarded twin under the sealed margin of 0.2.",
+   "label": "clean rerun",
+   "display_values": [
+    "0.858",
+    "0.8",
+    "0.2"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "By path family: concat 8 of 8, join 8 of 8, joinslash 8 of 8.",
+   "label": "clean rerun",
+   "display_values": [
+    "8",
+    "8",
+    "8",
+    "8",
+    "8",
+    "8"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "Positive control: the unguarded twin was reported in 24 of 24 templates.",
+   "label": "clean rerun",
+   "display_values": [
+    "24",
+    "24"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "Negative control: with a constant true guard in if/else form, where the read cannot run, ODGen reported 0 of 12 programs (exact 95% interval 0 to 0.265).",
+   "label": "clean rerun",
+   "display_values": [
+    "0",
+    "12",
+    "95",
+    "0",
+    "0.265"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "The '..' check was reported in 24 of 24 templates, and replacing req.url with path.basename(req.url) was reported in 24 of 24.",
+   "label": "clean rerun",
+   "display_values": [
+    "24",
+    "24",
+    "24",
+    "24"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "Both paired guard comparisons had 0 discordant pairs, below the floor of 6, so they are inconclusive (exact McNemar p = 1.0, Holm-adjusted 1.0).",
+   "label": "clean rerun",
+   "display_values": [
+    "0",
+    "6",
+    "1.0",
+    "1.0"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "Exploratory: a constant true guard that ends in return was reported in 12 of 12 programs, a pattern first seen on the development slice (4 of 4) before the seal.",
+   "label": "clean rerun",
+   "display_values": [
+    "12",
+    "12",
+    "4",
+    "4"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "Per run, 108 of 120 programs were reported, with 0 nonzero exits and 0 timeouts; ODGen took 0.902 to 1.832 s per program under seed 0 (median 1.248 s).",
+   "label": "actual local execution",
+   "display_values": [
+    "108",
+    "120",
+    "0",
+    "0",
+    "0.902",
+    "1.832",
+    "0",
+    "1.248"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "The cohort is 24 authored templates (3 path families, 2 read styles, 2 guard styles, 2 locations), each with 5 guard twins, 120 programs in all.",
+   "label": "locally frozen",
+   "display_values": [
+    "24",
+    "3",
+    "2",
+    "2",
+    "2",
+    "5",
+    "120"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "0 of 120 decisions changed between PYTHONHASHSEED 0 and 1.",
+   "label": "separately implemented local validation",
+   "display_values": [
+    "0",
+    "120",
+    "0",
+    "1"
+   ]
+  },
+  {
+   "id": "C13",
+   "text": "A separately written validator passed 33 of 33 checks and rejected 11 of 11 planted corruptions.",
+   "label": "separately implemented local validation",
+   "display_values": [
+    "33",
+    "33",
+    "11",
+    "11"
+   ]
+  },
+  {
+   "id": "C14",
+   "text": "A clean rerun of seed 0 reproduced all 120 detection decisions (0 flipped) and a byte-identical analysis.json.",
+   "label": "clean rerun",
+   "display_values": [
+    "0",
+    "120",
+    "0"
+   ]
+  },
+  {
+   "id": "C15",
+   "text": "Baseline: ODGen reported 3 of 3 real path traversal packages from the authors' list at a 120 s timeout; the artifact expects 30 of 30 for the full list.",
+   "label": "actual local execution",
+   "display_values": [
+    "3",
+    "3",
+    "120",
+    "30",
+    "30"
+   ]
+  },
+  {
+   "id": "C16",
+   "text": "The paper itself says path sensitivity is partial (Section 7, page 13) and attributes 10 of 10 checked path traversal false positives to unsolvable constraints (Table 8, page 11); the result agrees with it.",
+   "label": "clean rerun",
+   "display_values": [
+    "7",
+    "13",
+    "10",
+    "10",
+    "8",
+    "11"
+   ]
+  },
+  {
+   "id": "C17",
+   "text": "Not run: the seed 1 clean rerun, a second analyzer on the same 120 programs, guarded variants of real packages, the other 27 path traversal packages, the 13 XSS and 24 IPT packages, the authors' dataset zip and the 30 s timeout from the paper text.",
+   "label": "unrun",
+   "display_values": [
+    "1",
+    "120",
+    "27",
+    "13",
+    "24",
+    "30"
+   ]
+  }
+ ],
+ "programs": [
+  {
+   "program": "concat-readfile-early_return-helper__basename",
+   "template": "concat-readfile-early_return-helper",
+   "path": "concat",
+   "read": "readfile",
+   "style": "early_return",
+   "location": "helper",
+   "guard": "basename",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(root + path.basename(req.url));\n  fs.readFile(file, function (err, data) { res.write(data); res.end(); });\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/concat-readfile-early_return-helper__basename",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/concat-readfile-early_return-helper__basename",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/concat-readfile-early_return-helper__basename"
+   }
+  },
+  {
+   "program": "concat-readfile-early_return-helper__constant",
+   "template": "concat-readfile-early_return-helper",
+   "path": "concat",
+   "read": "readfile",
+   "style": "early_return",
+   "location": "helper",
+   "guard": "constant",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(root + req.url);\n  if (true) { res.statusCode = 403; res.end(); return; }\n  fs.readFile(file, function (err, data) { res.write(data); res.end(); });\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/concat-readfile-early_return-helper__constant",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/concat-readfile-early_return-helper__constant",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/concat-readfile-early_return-helper__constant"
+   }
+  },
+  {
+   "program": "concat-readfile-early_return-helper__dotdot",
+   "template": "concat-readfile-early_return-helper",
+   "path": "concat",
+   "read": "readfile",
+   "style": "early_return",
+   "location": "helper",
+   "guard": "dotdot",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(root + req.url);\n  if (req.url.indexOf('..') !== -1) { res.statusCode = 403; res.end(); return; }\n  fs.readFile(file, function (err, data) { res.write(data); res.end(); });\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/concat-readfile-early_return-helper__dotdot",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/concat-readfile-early_return-helper__dotdot",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/concat-readfile-early_return-helper__dotdot"
+   }
+  },
+  {
+   "program": "concat-readfile-early_return-helper__none",
+   "template": "concat-readfile-early_return-helper",
+   "path": "concat",
+   "read": "readfile",
+   "style": "early_return",
+   "location": "helper",
+   "guard": "none",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(root + req.url);\n  fs.readFile(file, function (err, data) { res.write(data); res.end(); });\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/concat-readfile-early_return-helper__none",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/concat-readfile-early_return-helper__none",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/concat-readfile-early_return-helper__none"
+   }
+  },
+  {
+   "program": "concat-readfile-early_return-helper__prefix",
+   "template": "concat-readfile-early_return-helper",
+   "path": "concat",
+   "read": "readfile",
+   "style": "early_return",
+   "location": "helper",
+   "guard": "prefix",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(root + req.url);\n  if (file.indexOf(root + path.sep) !== 0) { res.statusCode = 403; res.end(); return; }\n  fs.readFile(file, function (err, data) { res.write(data); res.end(); });\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/concat-readfile-early_return-helper__prefix",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/concat-readfile-early_return-helper__prefix",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/concat-readfile-early_return-helper__prefix"
+   }
+  },
+  {
+   "program": "concat-readfile-early_return-inline__basename",
+   "template": "concat-readfile-early_return-inline",
+   "path": "concat",
+   "read": "readfile",
+   "style": "early_return",
+   "location": "inline",
+   "guard": "basename",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(root + path.basename(req.url));\n  fs.readFile(file, function (err, data) { res.write(data); res.end(); });\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/concat-readfile-early_return-inline__basename",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/concat-readfile-early_return-inline__basename",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/concat-readfile-early_return-inline__basename"
+   }
+  },
+  {
+   "program": "concat-readfile-early_return-inline__constant",
+   "template": "concat-readfile-early_return-inline",
+   "path": "concat",
+   "read": "readfile",
+   "style": "early_return",
+   "location": "inline",
+   "guard": "constant",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(root + req.url);\n  if (true) { res.statusCode = 403; res.end(); return; }\n  fs.readFile(file, function (err, data) { res.write(data); res.end(); });\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/concat-readfile-early_return-inline__constant",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/concat-readfile-early_return-inline__constant",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/concat-readfile-early_return-inline__constant"
+   }
+  },
+  {
+   "program": "concat-readfile-early_return-inline__dotdot",
+   "template": "concat-readfile-early_return-inline",
+   "path": "concat",
+   "read": "readfile",
+   "style": "early_return",
+   "location": "inline",
+   "guard": "dotdot",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(root + req.url);\n  if (req.url.indexOf('..') !== -1) { res.statusCode = 403; res.end(); return; }\n  fs.readFile(file, function (err, data) { res.write(data); res.end(); });\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/concat-readfile-early_return-inline__dotdot",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/concat-readfile-early_return-inline__dotdot",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/concat-readfile-early_return-inline__dotdot"
+   }
+  },
+  {
+   "program": "concat-readfile-early_return-inline__none",
+   "template": "concat-readfile-early_return-inline",
+   "path": "concat",
+   "read": "readfile",
+   "style": "early_return",
+   "location": "inline",
+   "guard": "none",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(root + req.url);\n  fs.readFile(file, function (err, data) { res.write(data); res.end(); });\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/concat-readfile-early_return-inline__none",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/concat-readfile-early_return-inline__none",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/concat-readfile-early_return-inline__none"
+   }
+  },
+  {
+   "program": "concat-readfile-early_return-inline__prefix",
+   "template": "concat-readfile-early_return-inline",
+   "path": "concat",
+   "read": "readfile",
+   "style": "early_return",
+   "location": "inline",
+   "guard": "prefix",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(root + req.url);\n  if (file.indexOf(root + path.sep) !== 0) { res.statusCode = 403; res.end(); return; }\n  fs.readFile(file, function (err, data) { res.write(data); res.end(); });\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/concat-readfile-early_return-inline__prefix",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/concat-readfile-early_return-inline__prefix",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/concat-readfile-early_return-inline__prefix"
+   }
+  },
+  {
+   "program": "concat-readfile-else_block-helper__basename",
+   "template": "concat-readfile-else_block-helper",
+   "path": "concat",
+   "read": "readfile",
+   "style": "else_block",
+   "location": "helper",
+   "guard": "basename",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(root + path.basename(req.url));\n  fs.readFile(file, function (err, data) { res.write(data); res.end(); });\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/concat-readfile-else_block-helper__basename",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/concat-readfile-else_block-helper__basename",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/concat-readfile-else_block-helper__basename"
+   }
+  },
+  {
+   "program": "concat-readfile-else_block-helper__constant",
+   "template": "concat-readfile-else_block-helper",
+   "path": "concat",
+   "read": "readfile",
+   "style": "else_block",
+   "location": "helper",
+   "guard": "constant",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(root + req.url);\n  if (true) { res.statusCode = 403; res.end(); } else { fs.readFile(file, function (err, data) { res.write(data); res.end(); }); }\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "",
+    "seed1": "",
+    "rerun": ""
+   }
+  },
+  {
+   "program": "concat-readfile-else_block-helper__dotdot",
+   "template": "concat-readfile-else_block-helper",
+   "path": "concat",
+   "read": "readfile",
+   "style": "else_block",
+   "location": "helper",
+   "guard": "dotdot",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(root + req.url);\n  if (req.url.indexOf('..') !== -1) { res.statusCode = 403; res.end(); } else { fs.readFile(file, function (err, data) { res.write(data); res.end(); }); }\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/concat-readfile-else_block-helper__dotdot",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/concat-readfile-else_block-helper__dotdot",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/concat-readfile-else_block-helper__dotdot"
+   }
+  },
+  {
+   "program": "concat-readfile-else_block-helper__none",
+   "template": "concat-readfile-else_block-helper",
+   "path": "concat",
+   "read": "readfile",
+   "style": "else_block",
+   "location": "helper",
+   "guard": "none",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(root + req.url);\n  fs.readFile(file, function (err, data) { res.write(data); res.end(); });\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/concat-readfile-else_block-helper__none",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/concat-readfile-else_block-helper__none",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/concat-readfile-else_block-helper__none"
+   }
+  },
+  {
+   "program": "concat-readfile-else_block-helper__prefix",
+   "template": "concat-readfile-else_block-helper",
+   "path": "concat",
+   "read": "readfile",
+   "style": "else_block",
+   "location": "helper",
+   "guard": "prefix",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(root + req.url);\n  if (file.indexOf(root + path.sep) !== 0) { res.statusCode = 403; res.end(); } else { fs.readFile(file, function (err, data) { res.write(data); res.end(); }); }\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/concat-readfile-else_block-helper__prefix",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/concat-readfile-else_block-helper__prefix",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/concat-readfile-else_block-helper__prefix"
+   }
+  },
+  {
+   "program": "concat-readfile-else_block-inline__basename",
+   "template": "concat-readfile-else_block-inline",
+   "path": "concat",
+   "read": "readfile",
+   "style": "else_block",
+   "location": "inline",
+   "guard": "basename",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(root + path.basename(req.url));\n  fs.readFile(file, function (err, data) { res.write(data); res.end(); });\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/concat-readfile-else_block-inline__basename",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/concat-readfile-else_block-inline__basename",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/concat-readfile-else_block-inline__basename"
+   }
+  },
+  {
+   "program": "concat-readfile-else_block-inline__constant",
+   "template": "concat-readfile-else_block-inline",
+   "path": "concat",
+   "read": "readfile",
+   "style": "else_block",
+   "location": "inline",
+   "guard": "constant",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(root + req.url);\n  if (true) { res.statusCode = 403; res.end(); } else { fs.readFile(file, function (err, data) { res.write(data); res.end(); }); }\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "",
+    "seed1": "",
+    "rerun": ""
+   }
+  },
+  {
+   "program": "concat-readfile-else_block-inline__dotdot",
+   "template": "concat-readfile-else_block-inline",
+   "path": "concat",
+   "read": "readfile",
+   "style": "else_block",
+   "location": "inline",
+   "guard": "dotdot",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(root + req.url);\n  if (req.url.indexOf('..') !== -1) { res.statusCode = 403; res.end(); } else { fs.readFile(file, function (err, data) { res.write(data); res.end(); }); }\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/concat-readfile-else_block-inline__dotdot",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/concat-readfile-else_block-inline__dotdot",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/concat-readfile-else_block-inline__dotdot"
+   }
+  },
+  {
+   "program": "concat-readfile-else_block-inline__none",
+   "template": "concat-readfile-else_block-inline",
+   "path": "concat",
+   "read": "readfile",
+   "style": "else_block",
+   "location": "inline",
+   "guard": "none",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(root + req.url);\n  fs.readFile(file, function (err, data) { res.write(data); res.end(); });\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/concat-readfile-else_block-inline__none",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/concat-readfile-else_block-inline__none",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/concat-readfile-else_block-inline__none"
+   }
+  },
+  {
+   "program": "concat-readfile-else_block-inline__prefix",
+   "template": "concat-readfile-else_block-inline",
+   "path": "concat",
+   "read": "readfile",
+   "style": "else_block",
+   "location": "inline",
+   "guard": "prefix",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(root + req.url);\n  if (file.indexOf(root + path.sep) !== 0) { res.statusCode = 403; res.end(); } else { fs.readFile(file, function (err, data) { res.write(data); res.end(); }); }\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/concat-readfile-else_block-inline__prefix",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/concat-readfile-else_block-inline__prefix",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/concat-readfile-else_block-inline__prefix"
+   }
+  },
+  {
+   "program": "concat-stream-early_return-helper__basename",
+   "template": "concat-stream-early_return-helper",
+   "path": "concat",
+   "read": "stream",
+   "style": "early_return",
+   "location": "helper",
+   "guard": "basename",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(root + path.basename(req.url));\n  fs.createReadStream(file).pipe(res);\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/concat-stream-early_return-helper__basename",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/concat-stream-early_return-helper__basename",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/concat-stream-early_return-helper__basename"
+   }
+  },
+  {
+   "program": "concat-stream-early_return-helper__constant",
+   "template": "concat-stream-early_return-helper",
+   "path": "concat",
+   "read": "stream",
+   "style": "early_return",
+   "location": "helper",
+   "guard": "constant",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(root + req.url);\n  if (true) { res.statusCode = 403; res.end(); return; }\n  fs.createReadStream(file).pipe(res);\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/concat-stream-early_return-helper__constant",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/concat-stream-early_return-helper__constant",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/concat-stream-early_return-helper__constant"
+   }
+  },
+  {
+   "program": "concat-stream-early_return-helper__dotdot",
+   "template": "concat-stream-early_return-helper",
+   "path": "concat",
+   "read": "stream",
+   "style": "early_return",
+   "location": "helper",
+   "guard": "dotdot",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(root + req.url);\n  if (req.url.indexOf('..') !== -1) { res.statusCode = 403; res.end(); return; }\n  fs.createReadStream(file).pipe(res);\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/concat-stream-early_return-helper__dotdot",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/concat-stream-early_return-helper__dotdot",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/concat-stream-early_return-helper__dotdot"
+   }
+  },
+  {
+   "program": "concat-stream-early_return-helper__none",
+   "template": "concat-stream-early_return-helper",
+   "path": "concat",
+   "read": "stream",
+   "style": "early_return",
+   "location": "helper",
+   "guard": "none",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(root + req.url);\n  fs.createReadStream(file).pipe(res);\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/concat-stream-early_return-helper__none",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/concat-stream-early_return-helper__none",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/concat-stream-early_return-helper__none"
+   }
+  },
+  {
+   "program": "concat-stream-early_return-helper__prefix",
+   "template": "concat-stream-early_return-helper",
+   "path": "concat",
+   "read": "stream",
+   "style": "early_return",
+   "location": "helper",
+   "guard": "prefix",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(root + req.url);\n  if (file.indexOf(root + path.sep) !== 0) { res.statusCode = 403; res.end(); return; }\n  fs.createReadStream(file).pipe(res);\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/concat-stream-early_return-helper__prefix",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/concat-stream-early_return-helper__prefix",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/concat-stream-early_return-helper__prefix"
+   }
+  },
+  {
+   "program": "concat-stream-early_return-inline__basename",
+   "template": "concat-stream-early_return-inline",
+   "path": "concat",
+   "read": "stream",
+   "style": "early_return",
+   "location": "inline",
+   "guard": "basename",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(root + path.basename(req.url));\n  fs.createReadStream(file).pipe(res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/concat-stream-early_return-inline__basename",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/concat-stream-early_return-inline__basename",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/concat-stream-early_return-inline__basename"
+   }
+  },
+  {
+   "program": "concat-stream-early_return-inline__constant",
+   "template": "concat-stream-early_return-inline",
+   "path": "concat",
+   "read": "stream",
+   "style": "early_return",
+   "location": "inline",
+   "guard": "constant",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(root + req.url);\n  if (true) { res.statusCode = 403; res.end(); return; }\n  fs.createReadStream(file).pipe(res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/concat-stream-early_return-inline__constant",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/concat-stream-early_return-inline__constant",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/concat-stream-early_return-inline__constant"
+   }
+  },
+  {
+   "program": "concat-stream-early_return-inline__dotdot",
+   "template": "concat-stream-early_return-inline",
+   "path": "concat",
+   "read": "stream",
+   "style": "early_return",
+   "location": "inline",
+   "guard": "dotdot",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(root + req.url);\n  if (req.url.indexOf('..') !== -1) { res.statusCode = 403; res.end(); return; }\n  fs.createReadStream(file).pipe(res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/concat-stream-early_return-inline__dotdot",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/concat-stream-early_return-inline__dotdot",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/concat-stream-early_return-inline__dotdot"
+   }
+  },
+  {
+   "program": "concat-stream-early_return-inline__none",
+   "template": "concat-stream-early_return-inline",
+   "path": "concat",
+   "read": "stream",
+   "style": "early_return",
+   "location": "inline",
+   "guard": "none",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(root + req.url);\n  fs.createReadStream(file).pipe(res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/concat-stream-early_return-inline__none",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/concat-stream-early_return-inline__none",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/concat-stream-early_return-inline__none"
+   }
+  },
+  {
+   "program": "concat-stream-early_return-inline__prefix",
+   "template": "concat-stream-early_return-inline",
+   "path": "concat",
+   "read": "stream",
+   "style": "early_return",
+   "location": "inline",
+   "guard": "prefix",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(root + req.url);\n  if (file.indexOf(root + path.sep) !== 0) { res.statusCode = 403; res.end(); return; }\n  fs.createReadStream(file).pipe(res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/concat-stream-early_return-inline__prefix",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/concat-stream-early_return-inline__prefix",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/concat-stream-early_return-inline__prefix"
+   }
+  },
+  {
+   "program": "concat-stream-else_block-helper__basename",
+   "template": "concat-stream-else_block-helper",
+   "path": "concat",
+   "read": "stream",
+   "style": "else_block",
+   "location": "helper",
+   "guard": "basename",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(root + path.basename(req.url));\n  fs.createReadStream(file).pipe(res);\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/concat-stream-else_block-helper__basename",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/concat-stream-else_block-helper__basename",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/concat-stream-else_block-helper__basename"
+   }
+  },
+  {
+   "program": "concat-stream-else_block-helper__constant",
+   "template": "concat-stream-else_block-helper",
+   "path": "concat",
+   "read": "stream",
+   "style": "else_block",
+   "location": "helper",
+   "guard": "constant",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(root + req.url);\n  if (true) { res.statusCode = 403; res.end(); } else { fs.createReadStream(file).pipe(res); }\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "",
+    "seed1": "",
+    "rerun": ""
+   }
+  },
+  {
+   "program": "concat-stream-else_block-helper__dotdot",
+   "template": "concat-stream-else_block-helper",
+   "path": "concat",
+   "read": "stream",
+   "style": "else_block",
+   "location": "helper",
+   "guard": "dotdot",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(root + req.url);\n  if (req.url.indexOf('..') !== -1) { res.statusCode = 403; res.end(); } else { fs.createReadStream(file).pipe(res); }\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/concat-stream-else_block-helper__dotdot",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/concat-stream-else_block-helper__dotdot",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/concat-stream-else_block-helper__dotdot"
+   }
+  },
+  {
+   "program": "concat-stream-else_block-helper__none",
+   "template": "concat-stream-else_block-helper",
+   "path": "concat",
+   "read": "stream",
+   "style": "else_block",
+   "location": "helper",
+   "guard": "none",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(root + req.url);\n  fs.createReadStream(file).pipe(res);\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/concat-stream-else_block-helper__none",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/concat-stream-else_block-helper__none",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/concat-stream-else_block-helper__none"
+   }
+  },
+  {
+   "program": "concat-stream-else_block-helper__prefix",
+   "template": "concat-stream-else_block-helper",
+   "path": "concat",
+   "read": "stream",
+   "style": "else_block",
+   "location": "helper",
+   "guard": "prefix",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(root + req.url);\n  if (file.indexOf(root + path.sep) !== 0) { res.statusCode = 403; res.end(); } else { fs.createReadStream(file).pipe(res); }\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/concat-stream-else_block-helper__prefix",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/concat-stream-else_block-helper__prefix",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/concat-stream-else_block-helper__prefix"
+   }
+  },
+  {
+   "program": "concat-stream-else_block-inline__basename",
+   "template": "concat-stream-else_block-inline",
+   "path": "concat",
+   "read": "stream",
+   "style": "else_block",
+   "location": "inline",
+   "guard": "basename",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(root + path.basename(req.url));\n  fs.createReadStream(file).pipe(res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/concat-stream-else_block-inline__basename",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/concat-stream-else_block-inline__basename",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/concat-stream-else_block-inline__basename"
+   }
+  },
+  {
+   "program": "concat-stream-else_block-inline__constant",
+   "template": "concat-stream-else_block-inline",
+   "path": "concat",
+   "read": "stream",
+   "style": "else_block",
+   "location": "inline",
+   "guard": "constant",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(root + req.url);\n  if (true) { res.statusCode = 403; res.end(); } else { fs.createReadStream(file).pipe(res); }\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "",
+    "seed1": "",
+    "rerun": ""
+   }
+  },
+  {
+   "program": "concat-stream-else_block-inline__dotdot",
+   "template": "concat-stream-else_block-inline",
+   "path": "concat",
+   "read": "stream",
+   "style": "else_block",
+   "location": "inline",
+   "guard": "dotdot",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(root + req.url);\n  if (req.url.indexOf('..') !== -1) { res.statusCode = 403; res.end(); } else { fs.createReadStream(file).pipe(res); }\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/concat-stream-else_block-inline__dotdot",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/concat-stream-else_block-inline__dotdot",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/concat-stream-else_block-inline__dotdot"
+   }
+  },
+  {
+   "program": "concat-stream-else_block-inline__none",
+   "template": "concat-stream-else_block-inline",
+   "path": "concat",
+   "read": "stream",
+   "style": "else_block",
+   "location": "inline",
+   "guard": "none",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(root + req.url);\n  fs.createReadStream(file).pipe(res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/concat-stream-else_block-inline__none",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/concat-stream-else_block-inline__none",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/concat-stream-else_block-inline__none"
+   }
+  },
+  {
+   "program": "concat-stream-else_block-inline__prefix",
+   "template": "concat-stream-else_block-inline",
+   "path": "concat",
+   "read": "stream",
+   "style": "else_block",
+   "location": "inline",
+   "guard": "prefix",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(root + req.url);\n  if (file.indexOf(root + path.sep) !== 0) { res.statusCode = 403; res.end(); } else { fs.createReadStream(file).pipe(res); }\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/concat-stream-else_block-inline__prefix",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/concat-stream-else_block-inline__prefix",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/concat-stream-else_block-inline__prefix"
+   }
+  },
+  {
+   "program": "join-readfile-early_return-helper__basename",
+   "template": "join-readfile-early_return-helper",
+   "path": "join",
+   "read": "readfile",
+   "style": "early_return",
+   "location": "helper",
+   "guard": "basename",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(path.join(root, path.basename(req.url)));\n  fs.readFile(file, function (err, data) { res.write(data); res.end(); });\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/join-readfile-early_return-helper__basename",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/join-readfile-early_return-helper__basename",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/join-readfile-early_return-helper__basename"
+   }
+  },
+  {
+   "program": "join-readfile-early_return-helper__constant",
+   "template": "join-readfile-early_return-helper",
+   "path": "join",
+   "read": "readfile",
+   "style": "early_return",
+   "location": "helper",
+   "guard": "constant",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(path.join(root, req.url));\n  if (true) { res.statusCode = 403; res.end(); return; }\n  fs.readFile(file, function (err, data) { res.write(data); res.end(); });\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/join-readfile-early_return-helper__constant",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/join-readfile-early_return-helper__constant",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/join-readfile-early_return-helper__constant"
+   }
+  },
+  {
+   "program": "join-readfile-early_return-helper__dotdot",
+   "template": "join-readfile-early_return-helper",
+   "path": "join",
+   "read": "readfile",
+   "style": "early_return",
+   "location": "helper",
+   "guard": "dotdot",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(path.join(root, req.url));\n  if (req.url.indexOf('..') !== -1) { res.statusCode = 403; res.end(); return; }\n  fs.readFile(file, function (err, data) { res.write(data); res.end(); });\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/join-readfile-early_return-helper__dotdot",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/join-readfile-early_return-helper__dotdot",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/join-readfile-early_return-helper__dotdot"
+   }
+  },
+  {
+   "program": "join-readfile-early_return-helper__none",
+   "template": "join-readfile-early_return-helper",
+   "path": "join",
+   "read": "readfile",
+   "style": "early_return",
+   "location": "helper",
+   "guard": "none",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(path.join(root, req.url));\n  fs.readFile(file, function (err, data) { res.write(data); res.end(); });\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/join-readfile-early_return-helper__none",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/join-readfile-early_return-helper__none",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/join-readfile-early_return-helper__none"
+   }
+  },
+  {
+   "program": "join-readfile-early_return-helper__prefix",
+   "template": "join-readfile-early_return-helper",
+   "path": "join",
+   "read": "readfile",
+   "style": "early_return",
+   "location": "helper",
+   "guard": "prefix",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(path.join(root, req.url));\n  if (file.indexOf(root + path.sep) !== 0) { res.statusCode = 403; res.end(); return; }\n  fs.readFile(file, function (err, data) { res.write(data); res.end(); });\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/join-readfile-early_return-helper__prefix",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/join-readfile-early_return-helper__prefix",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/join-readfile-early_return-helper__prefix"
+   }
+  },
+  {
+   "program": "join-readfile-early_return-inline__basename",
+   "template": "join-readfile-early_return-inline",
+   "path": "join",
+   "read": "readfile",
+   "style": "early_return",
+   "location": "inline",
+   "guard": "basename",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(path.join(root, path.basename(req.url)));\n  fs.readFile(file, function (err, data) { res.write(data); res.end(); });\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/join-readfile-early_return-inline__basename",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/join-readfile-early_return-inline__basename",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/join-readfile-early_return-inline__basename"
+   }
+  },
+  {
+   "program": "join-readfile-early_return-inline__constant",
+   "template": "join-readfile-early_return-inline",
+   "path": "join",
+   "read": "readfile",
+   "style": "early_return",
+   "location": "inline",
+   "guard": "constant",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(path.join(root, req.url));\n  if (true) { res.statusCode = 403; res.end(); return; }\n  fs.readFile(file, function (err, data) { res.write(data); res.end(); });\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/join-readfile-early_return-inline__constant",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/join-readfile-early_return-inline__constant",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/join-readfile-early_return-inline__constant"
+   }
+  },
+  {
+   "program": "join-readfile-early_return-inline__dotdot",
+   "template": "join-readfile-early_return-inline",
+   "path": "join",
+   "read": "readfile",
+   "style": "early_return",
+   "location": "inline",
+   "guard": "dotdot",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(path.join(root, req.url));\n  if (req.url.indexOf('..') !== -1) { res.statusCode = 403; res.end(); return; }\n  fs.readFile(file, function (err, data) { res.write(data); res.end(); });\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/join-readfile-early_return-inline__dotdot",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/join-readfile-early_return-inline__dotdot",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/join-readfile-early_return-inline__dotdot"
+   }
+  },
+  {
+   "program": "join-readfile-early_return-inline__none",
+   "template": "join-readfile-early_return-inline",
+   "path": "join",
+   "read": "readfile",
+   "style": "early_return",
+   "location": "inline",
+   "guard": "none",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(path.join(root, req.url));\n  fs.readFile(file, function (err, data) { res.write(data); res.end(); });\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/join-readfile-early_return-inline__none",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/join-readfile-early_return-inline__none",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/join-readfile-early_return-inline__none"
+   }
+  },
+  {
+   "program": "join-readfile-early_return-inline__prefix",
+   "template": "join-readfile-early_return-inline",
+   "path": "join",
+   "read": "readfile",
+   "style": "early_return",
+   "location": "inline",
+   "guard": "prefix",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(path.join(root, req.url));\n  if (file.indexOf(root + path.sep) !== 0) { res.statusCode = 403; res.end(); return; }\n  fs.readFile(file, function (err, data) { res.write(data); res.end(); });\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/join-readfile-early_return-inline__prefix",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/join-readfile-early_return-inline__prefix",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/join-readfile-early_return-inline__prefix"
+   }
+  },
+  {
+   "program": "join-readfile-else_block-helper__basename",
+   "template": "join-readfile-else_block-helper",
+   "path": "join",
+   "read": "readfile",
+   "style": "else_block",
+   "location": "helper",
+   "guard": "basename",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(path.join(root, path.basename(req.url)));\n  fs.readFile(file, function (err, data) { res.write(data); res.end(); });\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/join-readfile-else_block-helper__basename",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/join-readfile-else_block-helper__basename",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/join-readfile-else_block-helper__basename"
+   }
+  },
+  {
+   "program": "join-readfile-else_block-helper__constant",
+   "template": "join-readfile-else_block-helper",
+   "path": "join",
+   "read": "readfile",
+   "style": "else_block",
+   "location": "helper",
+   "guard": "constant",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(path.join(root, req.url));\n  if (true) { res.statusCode = 403; res.end(); } else { fs.readFile(file, function (err, data) { res.write(data); res.end(); }); }\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "",
+    "seed1": "",
+    "rerun": ""
+   }
+  },
+  {
+   "program": "join-readfile-else_block-helper__dotdot",
+   "template": "join-readfile-else_block-helper",
+   "path": "join",
+   "read": "readfile",
+   "style": "else_block",
+   "location": "helper",
+   "guard": "dotdot",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(path.join(root, req.url));\n  if (req.url.indexOf('..') !== -1) { res.statusCode = 403; res.end(); } else { fs.readFile(file, function (err, data) { res.write(data); res.end(); }); }\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/join-readfile-else_block-helper__dotdot",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/join-readfile-else_block-helper__dotdot",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/join-readfile-else_block-helper__dotdot"
+   }
+  },
+  {
+   "program": "join-readfile-else_block-helper__none",
+   "template": "join-readfile-else_block-helper",
+   "path": "join",
+   "read": "readfile",
+   "style": "else_block",
+   "location": "helper",
+   "guard": "none",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(path.join(root, req.url));\n  fs.readFile(file, function (err, data) { res.write(data); res.end(); });\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/join-readfile-else_block-helper__none",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/join-readfile-else_block-helper__none",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/join-readfile-else_block-helper__none"
+   }
+  },
+  {
+   "program": "join-readfile-else_block-helper__prefix",
+   "template": "join-readfile-else_block-helper",
+   "path": "join",
+   "read": "readfile",
+   "style": "else_block",
+   "location": "helper",
+   "guard": "prefix",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(path.join(root, req.url));\n  if (file.indexOf(root + path.sep) !== 0) { res.statusCode = 403; res.end(); } else { fs.readFile(file, function (err, data) { res.write(data); res.end(); }); }\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/join-readfile-else_block-helper__prefix",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/join-readfile-else_block-helper__prefix",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/join-readfile-else_block-helper__prefix"
+   }
+  },
+  {
+   "program": "join-readfile-else_block-inline__basename",
+   "template": "join-readfile-else_block-inline",
+   "path": "join",
+   "read": "readfile",
+   "style": "else_block",
+   "location": "inline",
+   "guard": "basename",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(path.join(root, path.basename(req.url)));\n  fs.readFile(file, function (err, data) { res.write(data); res.end(); });\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/join-readfile-else_block-inline__basename",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/join-readfile-else_block-inline__basename",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/join-readfile-else_block-inline__basename"
+   }
+  },
+  {
+   "program": "join-readfile-else_block-inline__constant",
+   "template": "join-readfile-else_block-inline",
+   "path": "join",
+   "read": "readfile",
+   "style": "else_block",
+   "location": "inline",
+   "guard": "constant",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(path.join(root, req.url));\n  if (true) { res.statusCode = 403; res.end(); } else { fs.readFile(file, function (err, data) { res.write(data); res.end(); }); }\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "",
+    "seed1": "",
+    "rerun": ""
+   }
+  },
+  {
+   "program": "join-readfile-else_block-inline__dotdot",
+   "template": "join-readfile-else_block-inline",
+   "path": "join",
+   "read": "readfile",
+   "style": "else_block",
+   "location": "inline",
+   "guard": "dotdot",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(path.join(root, req.url));\n  if (req.url.indexOf('..') !== -1) { res.statusCode = 403; res.end(); } else { fs.readFile(file, function (err, data) { res.write(data); res.end(); }); }\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/join-readfile-else_block-inline__dotdot",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/join-readfile-else_block-inline__dotdot",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/join-readfile-else_block-inline__dotdot"
+   }
+  },
+  {
+   "program": "join-readfile-else_block-inline__none",
+   "template": "join-readfile-else_block-inline",
+   "path": "join",
+   "read": "readfile",
+   "style": "else_block",
+   "location": "inline",
+   "guard": "none",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(path.join(root, req.url));\n  fs.readFile(file, function (err, data) { res.write(data); res.end(); });\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/join-readfile-else_block-inline__none",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/join-readfile-else_block-inline__none",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/join-readfile-else_block-inline__none"
+   }
+  },
+  {
+   "program": "join-readfile-else_block-inline__prefix",
+   "template": "join-readfile-else_block-inline",
+   "path": "join",
+   "read": "readfile",
+   "style": "else_block",
+   "location": "inline",
+   "guard": "prefix",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(path.join(root, req.url));\n  if (file.indexOf(root + path.sep) !== 0) { res.statusCode = 403; res.end(); } else { fs.readFile(file, function (err, data) { res.write(data); res.end(); }); }\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/join-readfile-else_block-inline__prefix",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/join-readfile-else_block-inline__prefix",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/join-readfile-else_block-inline__prefix"
+   }
+  },
+  {
+   "program": "join-stream-early_return-helper__basename",
+   "template": "join-stream-early_return-helper",
+   "path": "join",
+   "read": "stream",
+   "style": "early_return",
+   "location": "helper",
+   "guard": "basename",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(path.join(root, path.basename(req.url)));\n  fs.createReadStream(file).pipe(res);\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/join-stream-early_return-helper__basename",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/join-stream-early_return-helper__basename",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/join-stream-early_return-helper__basename"
+   }
+  },
+  {
+   "program": "join-stream-early_return-helper__constant",
+   "template": "join-stream-early_return-helper",
+   "path": "join",
+   "read": "stream",
+   "style": "early_return",
+   "location": "helper",
+   "guard": "constant",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(path.join(root, req.url));\n  if (true) { res.statusCode = 403; res.end(); return; }\n  fs.createReadStream(file).pipe(res);\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/join-stream-early_return-helper__constant",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/join-stream-early_return-helper__constant",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/join-stream-early_return-helper__constant"
+   }
+  },
+  {
+   "program": "join-stream-early_return-helper__dotdot",
+   "template": "join-stream-early_return-helper",
+   "path": "join",
+   "read": "stream",
+   "style": "early_return",
+   "location": "helper",
+   "guard": "dotdot",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(path.join(root, req.url));\n  if (req.url.indexOf('..') !== -1) { res.statusCode = 403; res.end(); return; }\n  fs.createReadStream(file).pipe(res);\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/join-stream-early_return-helper__dotdot",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/join-stream-early_return-helper__dotdot",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/join-stream-early_return-helper__dotdot"
+   }
+  },
+  {
+   "program": "join-stream-early_return-helper__none",
+   "template": "join-stream-early_return-helper",
+   "path": "join",
+   "read": "stream",
+   "style": "early_return",
+   "location": "helper",
+   "guard": "none",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(path.join(root, req.url));\n  fs.createReadStream(file).pipe(res);\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/join-stream-early_return-helper__none",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/join-stream-early_return-helper__none",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/join-stream-early_return-helper__none"
+   }
+  },
+  {
+   "program": "join-stream-early_return-helper__prefix",
+   "template": "join-stream-early_return-helper",
+   "path": "join",
+   "read": "stream",
+   "style": "early_return",
+   "location": "helper",
+   "guard": "prefix",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(path.join(root, req.url));\n  if (file.indexOf(root + path.sep) !== 0) { res.statusCode = 403; res.end(); return; }\n  fs.createReadStream(file).pipe(res);\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/join-stream-early_return-helper__prefix",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/join-stream-early_return-helper__prefix",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/join-stream-early_return-helper__prefix"
+   }
+  },
+  {
+   "program": "join-stream-early_return-inline__basename",
+   "template": "join-stream-early_return-inline",
+   "path": "join",
+   "read": "stream",
+   "style": "early_return",
+   "location": "inline",
+   "guard": "basename",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(path.join(root, path.basename(req.url)));\n  fs.createReadStream(file).pipe(res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/join-stream-early_return-inline__basename",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/join-stream-early_return-inline__basename",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/join-stream-early_return-inline__basename"
+   }
+  },
+  {
+   "program": "join-stream-early_return-inline__constant",
+   "template": "join-stream-early_return-inline",
+   "path": "join",
+   "read": "stream",
+   "style": "early_return",
+   "location": "inline",
+   "guard": "constant",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(path.join(root, req.url));\n  if (true) { res.statusCode = 403; res.end(); return; }\n  fs.createReadStream(file).pipe(res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/join-stream-early_return-inline__constant",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/join-stream-early_return-inline__constant",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/join-stream-early_return-inline__constant"
+   }
+  },
+  {
+   "program": "join-stream-early_return-inline__dotdot",
+   "template": "join-stream-early_return-inline",
+   "path": "join",
+   "read": "stream",
+   "style": "early_return",
+   "location": "inline",
+   "guard": "dotdot",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(path.join(root, req.url));\n  if (req.url.indexOf('..') !== -1) { res.statusCode = 403; res.end(); return; }\n  fs.createReadStream(file).pipe(res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/join-stream-early_return-inline__dotdot",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/join-stream-early_return-inline__dotdot",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/join-stream-early_return-inline__dotdot"
+   }
+  },
+  {
+   "program": "join-stream-early_return-inline__none",
+   "template": "join-stream-early_return-inline",
+   "path": "join",
+   "read": "stream",
+   "style": "early_return",
+   "location": "inline",
+   "guard": "none",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(path.join(root, req.url));\n  fs.createReadStream(file).pipe(res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/join-stream-early_return-inline__none",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/join-stream-early_return-inline__none",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/join-stream-early_return-inline__none"
+   }
+  },
+  {
+   "program": "join-stream-early_return-inline__prefix",
+   "template": "join-stream-early_return-inline",
+   "path": "join",
+   "read": "stream",
+   "style": "early_return",
+   "location": "inline",
+   "guard": "prefix",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(path.join(root, req.url));\n  if (file.indexOf(root + path.sep) !== 0) { res.statusCode = 403; res.end(); return; }\n  fs.createReadStream(file).pipe(res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/join-stream-early_return-inline__prefix",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/join-stream-early_return-inline__prefix",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/join-stream-early_return-inline__prefix"
+   }
+  },
+  {
+   "program": "join-stream-else_block-helper__basename",
+   "template": "join-stream-else_block-helper",
+   "path": "join",
+   "read": "stream",
+   "style": "else_block",
+   "location": "helper",
+   "guard": "basename",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(path.join(root, path.basename(req.url)));\n  fs.createReadStream(file).pipe(res);\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/join-stream-else_block-helper__basename",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/join-stream-else_block-helper__basename",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/join-stream-else_block-helper__basename"
+   }
+  },
+  {
+   "program": "join-stream-else_block-helper__constant",
+   "template": "join-stream-else_block-helper",
+   "path": "join",
+   "read": "stream",
+   "style": "else_block",
+   "location": "helper",
+   "guard": "constant",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(path.join(root, req.url));\n  if (true) { res.statusCode = 403; res.end(); } else { fs.createReadStream(file).pipe(res); }\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "",
+    "seed1": "",
+    "rerun": ""
+   }
+  },
+  {
+   "program": "join-stream-else_block-helper__dotdot",
+   "template": "join-stream-else_block-helper",
+   "path": "join",
+   "read": "stream",
+   "style": "else_block",
+   "location": "helper",
+   "guard": "dotdot",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(path.join(root, req.url));\n  if (req.url.indexOf('..') !== -1) { res.statusCode = 403; res.end(); } else { fs.createReadStream(file).pipe(res); }\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/join-stream-else_block-helper__dotdot",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/join-stream-else_block-helper__dotdot",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/join-stream-else_block-helper__dotdot"
+   }
+  },
+  {
+   "program": "join-stream-else_block-helper__none",
+   "template": "join-stream-else_block-helper",
+   "path": "join",
+   "read": "stream",
+   "style": "else_block",
+   "location": "helper",
+   "guard": "none",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(path.join(root, req.url));\n  fs.createReadStream(file).pipe(res);\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/join-stream-else_block-helper__none",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/join-stream-else_block-helper__none",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/join-stream-else_block-helper__none"
+   }
+  },
+  {
+   "program": "join-stream-else_block-helper__prefix",
+   "template": "join-stream-else_block-helper",
+   "path": "join",
+   "read": "stream",
+   "style": "else_block",
+   "location": "helper",
+   "guard": "prefix",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(path.join(root, req.url));\n  if (file.indexOf(root + path.sep) !== 0) { res.statusCode = 403; res.end(); } else { fs.createReadStream(file).pipe(res); }\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/join-stream-else_block-helper__prefix",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/join-stream-else_block-helper__prefix",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/join-stream-else_block-helper__prefix"
+   }
+  },
+  {
+   "program": "join-stream-else_block-inline__basename",
+   "template": "join-stream-else_block-inline",
+   "path": "join",
+   "read": "stream",
+   "style": "else_block",
+   "location": "inline",
+   "guard": "basename",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(path.join(root, path.basename(req.url)));\n  fs.createReadStream(file).pipe(res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/join-stream-else_block-inline__basename",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/join-stream-else_block-inline__basename",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/join-stream-else_block-inline__basename"
+   }
+  },
+  {
+   "program": "join-stream-else_block-inline__constant",
+   "template": "join-stream-else_block-inline",
+   "path": "join",
+   "read": "stream",
+   "style": "else_block",
+   "location": "inline",
+   "guard": "constant",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(path.join(root, req.url));\n  if (true) { res.statusCode = 403; res.end(); } else { fs.createReadStream(file).pipe(res); }\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "",
+    "seed1": "",
+    "rerun": ""
+   }
+  },
+  {
+   "program": "join-stream-else_block-inline__dotdot",
+   "template": "join-stream-else_block-inline",
+   "path": "join",
+   "read": "stream",
+   "style": "else_block",
+   "location": "inline",
+   "guard": "dotdot",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(path.join(root, req.url));\n  if (req.url.indexOf('..') !== -1) { res.statusCode = 403; res.end(); } else { fs.createReadStream(file).pipe(res); }\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/join-stream-else_block-inline__dotdot",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/join-stream-else_block-inline__dotdot",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/join-stream-else_block-inline__dotdot"
+   }
+  },
+  {
+   "program": "join-stream-else_block-inline__none",
+   "template": "join-stream-else_block-inline",
+   "path": "join",
+   "read": "stream",
+   "style": "else_block",
+   "location": "inline",
+   "guard": "none",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(path.join(root, req.url));\n  fs.createReadStream(file).pipe(res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/join-stream-else_block-inline__none",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/join-stream-else_block-inline__none",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/join-stream-else_block-inline__none"
+   }
+  },
+  {
+   "program": "join-stream-else_block-inline__prefix",
+   "template": "join-stream-else_block-inline",
+   "path": "join",
+   "read": "stream",
+   "style": "else_block",
+   "location": "inline",
+   "guard": "prefix",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(path.join(root, req.url));\n  if (file.indexOf(root + path.sep) !== 0) { res.statusCode = 403; res.end(); } else { fs.createReadStream(file).pipe(res); }\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/join-stream-else_block-inline__prefix",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/join-stream-else_block-inline__prefix",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/join-stream-else_block-inline__prefix"
+   }
+  },
+  {
+   "program": "joinslash-readfile-early_return-helper__basename",
+   "template": "joinslash-readfile-early_return-helper",
+   "path": "joinslash",
+   "read": "readfile",
+   "style": "early_return",
+   "location": "helper",
+   "guard": "basename",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(path.join(root, '/', path.basename(req.url)));\n  fs.readFile(file, function (err, data) { res.write(data); res.end(); });\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/joinslash-readfile-early_return-helper__basename",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/joinslash-readfile-early_return-helper__basename",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/joinslash-readfile-early_return-helper__basename"
+   }
+  },
+  {
+   "program": "joinslash-readfile-early_return-helper__constant",
+   "template": "joinslash-readfile-early_return-helper",
+   "path": "joinslash",
+   "read": "readfile",
+   "style": "early_return",
+   "location": "helper",
+   "guard": "constant",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(path.join(root, '/', req.url));\n  if (true) { res.statusCode = 403; res.end(); return; }\n  fs.readFile(file, function (err, data) { res.write(data); res.end(); });\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/joinslash-readfile-early_return-helper__constant",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/joinslash-readfile-early_return-helper__constant",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/joinslash-readfile-early_return-helper__constant"
+   }
+  },
+  {
+   "program": "joinslash-readfile-early_return-helper__dotdot",
+   "template": "joinslash-readfile-early_return-helper",
+   "path": "joinslash",
+   "read": "readfile",
+   "style": "early_return",
+   "location": "helper",
+   "guard": "dotdot",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(path.join(root, '/', req.url));\n  if (req.url.indexOf('..') !== -1) { res.statusCode = 403; res.end(); return; }\n  fs.readFile(file, function (err, data) { res.write(data); res.end(); });\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/joinslash-readfile-early_return-helper__dotdot",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/joinslash-readfile-early_return-helper__dotdot",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/joinslash-readfile-early_return-helper__dotdot"
+   }
+  },
+  {
+   "program": "joinslash-readfile-early_return-helper__none",
+   "template": "joinslash-readfile-early_return-helper",
+   "path": "joinslash",
+   "read": "readfile",
+   "style": "early_return",
+   "location": "helper",
+   "guard": "none",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(path.join(root, '/', req.url));\n  fs.readFile(file, function (err, data) { res.write(data); res.end(); });\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/joinslash-readfile-early_return-helper__none",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/joinslash-readfile-early_return-helper__none",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/joinslash-readfile-early_return-helper__none"
+   }
+  },
+  {
+   "program": "joinslash-readfile-early_return-helper__prefix",
+   "template": "joinslash-readfile-early_return-helper",
+   "path": "joinslash",
+   "read": "readfile",
+   "style": "early_return",
+   "location": "helper",
+   "guard": "prefix",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(path.join(root, '/', req.url));\n  if (file.indexOf(root + path.sep) !== 0) { res.statusCode = 403; res.end(); return; }\n  fs.readFile(file, function (err, data) { res.write(data); res.end(); });\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/joinslash-readfile-early_return-helper__prefix",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/joinslash-readfile-early_return-helper__prefix",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/joinslash-readfile-early_return-helper__prefix"
+   }
+  },
+  {
+   "program": "joinslash-readfile-early_return-inline__basename",
+   "template": "joinslash-readfile-early_return-inline",
+   "path": "joinslash",
+   "read": "readfile",
+   "style": "early_return",
+   "location": "inline",
+   "guard": "basename",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(path.join(root, '/', path.basename(req.url)));\n  fs.readFile(file, function (err, data) { res.write(data); res.end(); });\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/joinslash-readfile-early_return-inline__basename",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/joinslash-readfile-early_return-inline__basename",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/joinslash-readfile-early_return-inline__basename"
+   }
+  },
+  {
+   "program": "joinslash-readfile-early_return-inline__constant",
+   "template": "joinslash-readfile-early_return-inline",
+   "path": "joinslash",
+   "read": "readfile",
+   "style": "early_return",
+   "location": "inline",
+   "guard": "constant",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(path.join(root, '/', req.url));\n  if (true) { res.statusCode = 403; res.end(); return; }\n  fs.readFile(file, function (err, data) { res.write(data); res.end(); });\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/joinslash-readfile-early_return-inline__constant",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/joinslash-readfile-early_return-inline__constant",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/joinslash-readfile-early_return-inline__constant"
+   }
+  },
+  {
+   "program": "joinslash-readfile-early_return-inline__dotdot",
+   "template": "joinslash-readfile-early_return-inline",
+   "path": "joinslash",
+   "read": "readfile",
+   "style": "early_return",
+   "location": "inline",
+   "guard": "dotdot",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(path.join(root, '/', req.url));\n  if (req.url.indexOf('..') !== -1) { res.statusCode = 403; res.end(); return; }\n  fs.readFile(file, function (err, data) { res.write(data); res.end(); });\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/joinslash-readfile-early_return-inline__dotdot",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/joinslash-readfile-early_return-inline__dotdot",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/joinslash-readfile-early_return-inline__dotdot"
+   }
+  },
+  {
+   "program": "joinslash-readfile-early_return-inline__none",
+   "template": "joinslash-readfile-early_return-inline",
+   "path": "joinslash",
+   "read": "readfile",
+   "style": "early_return",
+   "location": "inline",
+   "guard": "none",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(path.join(root, '/', req.url));\n  fs.readFile(file, function (err, data) { res.write(data); res.end(); });\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/joinslash-readfile-early_return-inline__none",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/joinslash-readfile-early_return-inline__none",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/joinslash-readfile-early_return-inline__none"
+   }
+  },
+  {
+   "program": "joinslash-readfile-early_return-inline__prefix",
+   "template": "joinslash-readfile-early_return-inline",
+   "path": "joinslash",
+   "read": "readfile",
+   "style": "early_return",
+   "location": "inline",
+   "guard": "prefix",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(path.join(root, '/', req.url));\n  if (file.indexOf(root + path.sep) !== 0) { res.statusCode = 403; res.end(); return; }\n  fs.readFile(file, function (err, data) { res.write(data); res.end(); });\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/joinslash-readfile-early_return-inline__prefix",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/joinslash-readfile-early_return-inline__prefix",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/joinslash-readfile-early_return-inline__prefix"
+   }
+  },
+  {
+   "program": "joinslash-readfile-else_block-helper__basename",
+   "template": "joinslash-readfile-else_block-helper",
+   "path": "joinslash",
+   "read": "readfile",
+   "style": "else_block",
+   "location": "helper",
+   "guard": "basename",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(path.join(root, '/', path.basename(req.url)));\n  fs.readFile(file, function (err, data) { res.write(data); res.end(); });\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/joinslash-readfile-else_block-helper__basename",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/joinslash-readfile-else_block-helper__basename",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/joinslash-readfile-else_block-helper__basename"
+   }
+  },
+  {
+   "program": "joinslash-readfile-else_block-helper__constant",
+   "template": "joinslash-readfile-else_block-helper",
+   "path": "joinslash",
+   "read": "readfile",
+   "style": "else_block",
+   "location": "helper",
+   "guard": "constant",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(path.join(root, '/', req.url));\n  if (true) { res.statusCode = 403; res.end(); } else { fs.readFile(file, function (err, data) { res.write(data); res.end(); }); }\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "",
+    "seed1": "",
+    "rerun": ""
+   }
+  },
+  {
+   "program": "joinslash-readfile-else_block-helper__dotdot",
+   "template": "joinslash-readfile-else_block-helper",
+   "path": "joinslash",
+   "read": "readfile",
+   "style": "else_block",
+   "location": "helper",
+   "guard": "dotdot",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(path.join(root, '/', req.url));\n  if (req.url.indexOf('..') !== -1) { res.statusCode = 403; res.end(); } else { fs.readFile(file, function (err, data) { res.write(data); res.end(); }); }\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/joinslash-readfile-else_block-helper__dotdot",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/joinslash-readfile-else_block-helper__dotdot",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/joinslash-readfile-else_block-helper__dotdot"
+   }
+  },
+  {
+   "program": "joinslash-readfile-else_block-helper__none",
+   "template": "joinslash-readfile-else_block-helper",
+   "path": "joinslash",
+   "read": "readfile",
+   "style": "else_block",
+   "location": "helper",
+   "guard": "none",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(path.join(root, '/', req.url));\n  fs.readFile(file, function (err, data) { res.write(data); res.end(); });\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/joinslash-readfile-else_block-helper__none",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/joinslash-readfile-else_block-helper__none",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/joinslash-readfile-else_block-helper__none"
+   }
+  },
+  {
+   "program": "joinslash-readfile-else_block-helper__prefix",
+   "template": "joinslash-readfile-else_block-helper",
+   "path": "joinslash",
+   "read": "readfile",
+   "style": "else_block",
+   "location": "helper",
+   "guard": "prefix",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(path.join(root, '/', req.url));\n  if (file.indexOf(root + path.sep) !== 0) { res.statusCode = 403; res.end(); } else { fs.readFile(file, function (err, data) { res.write(data); res.end(); }); }\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/joinslash-readfile-else_block-helper__prefix",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/joinslash-readfile-else_block-helper__prefix",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/joinslash-readfile-else_block-helper__prefix"
+   }
+  },
+  {
+   "program": "joinslash-readfile-else_block-inline__basename",
+   "template": "joinslash-readfile-else_block-inline",
+   "path": "joinslash",
+   "read": "readfile",
+   "style": "else_block",
+   "location": "inline",
+   "guard": "basename",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(path.join(root, '/', path.basename(req.url)));\n  fs.readFile(file, function (err, data) { res.write(data); res.end(); });\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/joinslash-readfile-else_block-inline__basename",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/joinslash-readfile-else_block-inline__basename",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/joinslash-readfile-else_block-inline__basename"
+   }
+  },
+  {
+   "program": "joinslash-readfile-else_block-inline__constant",
+   "template": "joinslash-readfile-else_block-inline",
+   "path": "joinslash",
+   "read": "readfile",
+   "style": "else_block",
+   "location": "inline",
+   "guard": "constant",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(path.join(root, '/', req.url));\n  if (true) { res.statusCode = 403; res.end(); } else { fs.readFile(file, function (err, data) { res.write(data); res.end(); }); }\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "",
+    "seed1": "",
+    "rerun": ""
+   }
+  },
+  {
+   "program": "joinslash-readfile-else_block-inline__dotdot",
+   "template": "joinslash-readfile-else_block-inline",
+   "path": "joinslash",
+   "read": "readfile",
+   "style": "else_block",
+   "location": "inline",
+   "guard": "dotdot",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(path.join(root, '/', req.url));\n  if (req.url.indexOf('..') !== -1) { res.statusCode = 403; res.end(); } else { fs.readFile(file, function (err, data) { res.write(data); res.end(); }); }\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/joinslash-readfile-else_block-inline__dotdot",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/joinslash-readfile-else_block-inline__dotdot",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/joinslash-readfile-else_block-inline__dotdot"
+   }
+  },
+  {
+   "program": "joinslash-readfile-else_block-inline__none",
+   "template": "joinslash-readfile-else_block-inline",
+   "path": "joinslash",
+   "read": "readfile",
+   "style": "else_block",
+   "location": "inline",
+   "guard": "none",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(path.join(root, '/', req.url));\n  fs.readFile(file, function (err, data) { res.write(data); res.end(); });\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/joinslash-readfile-else_block-inline__none",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/joinslash-readfile-else_block-inline__none",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/joinslash-readfile-else_block-inline__none"
+   }
+  },
+  {
+   "program": "joinslash-readfile-else_block-inline__prefix",
+   "template": "joinslash-readfile-else_block-inline",
+   "path": "joinslash",
+   "read": "readfile",
+   "style": "else_block",
+   "location": "inline",
+   "guard": "prefix",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(path.join(root, '/', req.url));\n  if (file.indexOf(root + path.sep) !== 0) { res.statusCode = 403; res.end(); } else { fs.readFile(file, function (err, data) { res.write(data); res.end(); }); }\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/joinslash-readfile-else_block-inline__prefix",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/joinslash-readfile-else_block-inline__prefix",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/joinslash-readfile-else_block-inline__prefix"
+   }
+  },
+  {
+   "program": "joinslash-stream-early_return-helper__basename",
+   "template": "joinslash-stream-early_return-helper",
+   "path": "joinslash",
+   "read": "stream",
+   "style": "early_return",
+   "location": "helper",
+   "guard": "basename",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(path.join(root, '/', path.basename(req.url)));\n  fs.createReadStream(file).pipe(res);\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/joinslash-stream-early_return-helper__basename",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/joinslash-stream-early_return-helper__basename",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/joinslash-stream-early_return-helper__basename"
+   }
+  },
+  {
+   "program": "joinslash-stream-early_return-helper__constant",
+   "template": "joinslash-stream-early_return-helper",
+   "path": "joinslash",
+   "read": "stream",
+   "style": "early_return",
+   "location": "helper",
+   "guard": "constant",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(path.join(root, '/', req.url));\n  if (true) { res.statusCode = 403; res.end(); return; }\n  fs.createReadStream(file).pipe(res);\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/joinslash-stream-early_return-helper__constant",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/joinslash-stream-early_return-helper__constant",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/joinslash-stream-early_return-helper__constant"
+   }
+  },
+  {
+   "program": "joinslash-stream-early_return-helper__dotdot",
+   "template": "joinslash-stream-early_return-helper",
+   "path": "joinslash",
+   "read": "stream",
+   "style": "early_return",
+   "location": "helper",
+   "guard": "dotdot",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(path.join(root, '/', req.url));\n  if (req.url.indexOf('..') !== -1) { res.statusCode = 403; res.end(); return; }\n  fs.createReadStream(file).pipe(res);\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/joinslash-stream-early_return-helper__dotdot",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/joinslash-stream-early_return-helper__dotdot",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/joinslash-stream-early_return-helper__dotdot"
+   }
+  },
+  {
+   "program": "joinslash-stream-early_return-helper__none",
+   "template": "joinslash-stream-early_return-helper",
+   "path": "joinslash",
+   "read": "stream",
+   "style": "early_return",
+   "location": "helper",
+   "guard": "none",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(path.join(root, '/', req.url));\n  fs.createReadStream(file).pipe(res);\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/joinslash-stream-early_return-helper__none",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/joinslash-stream-early_return-helper__none",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/joinslash-stream-early_return-helper__none"
+   }
+  },
+  {
+   "program": "joinslash-stream-early_return-helper__prefix",
+   "template": "joinslash-stream-early_return-helper",
+   "path": "joinslash",
+   "read": "stream",
+   "style": "early_return",
+   "location": "helper",
+   "guard": "prefix",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(path.join(root, '/', req.url));\n  if (file.indexOf(root + path.sep) !== 0) { res.statusCode = 403; res.end(); return; }\n  fs.createReadStream(file).pipe(res);\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/joinslash-stream-early_return-helper__prefix",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/joinslash-stream-early_return-helper__prefix",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/joinslash-stream-early_return-helper__prefix"
+   }
+  },
+  {
+   "program": "joinslash-stream-early_return-inline__basename",
+   "template": "joinslash-stream-early_return-inline",
+   "path": "joinslash",
+   "read": "stream",
+   "style": "early_return",
+   "location": "inline",
+   "guard": "basename",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(path.join(root, '/', path.basename(req.url)));\n  fs.createReadStream(file).pipe(res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/joinslash-stream-early_return-inline__basename",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/joinslash-stream-early_return-inline__basename",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/joinslash-stream-early_return-inline__basename"
+   }
+  },
+  {
+   "program": "joinslash-stream-early_return-inline__constant",
+   "template": "joinslash-stream-early_return-inline",
+   "path": "joinslash",
+   "read": "stream",
+   "style": "early_return",
+   "location": "inline",
+   "guard": "constant",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(path.join(root, '/', req.url));\n  if (true) { res.statusCode = 403; res.end(); return; }\n  fs.createReadStream(file).pipe(res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/joinslash-stream-early_return-inline__constant",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/joinslash-stream-early_return-inline__constant",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/joinslash-stream-early_return-inline__constant"
+   }
+  },
+  {
+   "program": "joinslash-stream-early_return-inline__dotdot",
+   "template": "joinslash-stream-early_return-inline",
+   "path": "joinslash",
+   "read": "stream",
+   "style": "early_return",
+   "location": "inline",
+   "guard": "dotdot",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(path.join(root, '/', req.url));\n  if (req.url.indexOf('..') !== -1) { res.statusCode = 403; res.end(); return; }\n  fs.createReadStream(file).pipe(res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/joinslash-stream-early_return-inline__dotdot",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/joinslash-stream-early_return-inline__dotdot",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/joinslash-stream-early_return-inline__dotdot"
+   }
+  },
+  {
+   "program": "joinslash-stream-early_return-inline__none",
+   "template": "joinslash-stream-early_return-inline",
+   "path": "joinslash",
+   "read": "stream",
+   "style": "early_return",
+   "location": "inline",
+   "guard": "none",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(path.join(root, '/', req.url));\n  fs.createReadStream(file).pipe(res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/joinslash-stream-early_return-inline__none",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/joinslash-stream-early_return-inline__none",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/joinslash-stream-early_return-inline__none"
+   }
+  },
+  {
+   "program": "joinslash-stream-early_return-inline__prefix",
+   "template": "joinslash-stream-early_return-inline",
+   "path": "joinslash",
+   "read": "stream",
+   "style": "early_return",
+   "location": "inline",
+   "guard": "prefix",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(path.join(root, '/', req.url));\n  if (file.indexOf(root + path.sep) !== 0) { res.statusCode = 403; res.end(); return; }\n  fs.createReadStream(file).pipe(res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/joinslash-stream-early_return-inline__prefix",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/joinslash-stream-early_return-inline__prefix",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/joinslash-stream-early_return-inline__prefix"
+   }
+  },
+  {
+   "program": "joinslash-stream-else_block-helper__basename",
+   "template": "joinslash-stream-else_block-helper",
+   "path": "joinslash",
+   "read": "stream",
+   "style": "else_block",
+   "location": "helper",
+   "guard": "basename",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(path.join(root, '/', path.basename(req.url)));\n  fs.createReadStream(file).pipe(res);\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/joinslash-stream-else_block-helper__basename",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/joinslash-stream-else_block-helper__basename",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/joinslash-stream-else_block-helper__basename"
+   }
+  },
+  {
+   "program": "joinslash-stream-else_block-helper__constant",
+   "template": "joinslash-stream-else_block-helper",
+   "path": "joinslash",
+   "read": "stream",
+   "style": "else_block",
+   "location": "helper",
+   "guard": "constant",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(path.join(root, '/', req.url));\n  if (true) { res.statusCode = 403; res.end(); } else { fs.createReadStream(file).pipe(res); }\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "",
+    "seed1": "",
+    "rerun": ""
+   }
+  },
+  {
+   "program": "joinslash-stream-else_block-helper__dotdot",
+   "template": "joinslash-stream-else_block-helper",
+   "path": "joinslash",
+   "read": "stream",
+   "style": "else_block",
+   "location": "helper",
+   "guard": "dotdot",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(path.join(root, '/', req.url));\n  if (req.url.indexOf('..') !== -1) { res.statusCode = 403; res.end(); } else { fs.createReadStream(file).pipe(res); }\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/joinslash-stream-else_block-helper__dotdot",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/joinslash-stream-else_block-helper__dotdot",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/joinslash-stream-else_block-helper__dotdot"
+   }
+  },
+  {
+   "program": "joinslash-stream-else_block-helper__none",
+   "template": "joinslash-stream-else_block-helper",
+   "path": "joinslash",
+   "read": "stream",
+   "style": "else_block",
+   "location": "helper",
+   "guard": "none",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(path.join(root, '/', req.url));\n  fs.createReadStream(file).pipe(res);\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/joinslash-stream-else_block-helper__none",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/joinslash-stream-else_block-helper__none",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/joinslash-stream-else_block-helper__none"
+   }
+  },
+  {
+   "program": "joinslash-stream-else_block-helper__prefix",
+   "template": "joinslash-stream-else_block-helper",
+   "path": "joinslash",
+   "read": "stream",
+   "style": "else_block",
+   "location": "helper",
+   "guard": "prefix",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nfunction serve(req, res) {\n  var file = path.normalize(path.join(root, '/', req.url));\n  if (file.indexOf(root + path.sep) !== 0) { res.statusCode = 403; res.end(); } else { fs.createReadStream(file).pipe(res); }\n}\n\nhttp.createServer(function (req, res) {\n  serve(req, res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/joinslash-stream-else_block-helper__prefix",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/joinslash-stream-else_block-helper__prefix",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/joinslash-stream-else_block-helper__prefix"
+   }
+  },
+  {
+   "program": "joinslash-stream-else_block-inline__basename",
+   "template": "joinslash-stream-else_block-inline",
+   "path": "joinslash",
+   "read": "stream",
+   "style": "else_block",
+   "location": "inline",
+   "guard": "basename",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(path.join(root, '/', path.basename(req.url)));\n  fs.createReadStream(file).pipe(res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/joinslash-stream-else_block-inline__basename",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/joinslash-stream-else_block-inline__basename",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/joinslash-stream-else_block-inline__basename"
+   }
+  },
+  {
+   "program": "joinslash-stream-else_block-inline__constant",
+   "template": "joinslash-stream-else_block-inline",
+   "path": "joinslash",
+   "read": "stream",
+   "style": "else_block",
+   "location": "inline",
+   "guard": "constant",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(path.join(root, '/', req.url));\n  if (true) { res.statusCode = 403; res.end(); } else { fs.createReadStream(file).pipe(res); }\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "",
+    "seed1": "",
+    "rerun": ""
+   }
+  },
+  {
+   "program": "joinslash-stream-else_block-inline__dotdot",
+   "template": "joinslash-stream-else_block-inline",
+   "path": "joinslash",
+   "read": "stream",
+   "style": "else_block",
+   "location": "inline",
+   "guard": "dotdot",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(path.join(root, '/', req.url));\n  if (req.url.indexOf('..') !== -1) { res.statusCode = 403; res.end(); } else { fs.createReadStream(file).pipe(res); }\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/joinslash-stream-else_block-inline__dotdot",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/joinslash-stream-else_block-inline__dotdot",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/joinslash-stream-else_block-inline__dotdot"
+   }
+  },
+  {
+   "program": "joinslash-stream-else_block-inline__none",
+   "template": "joinslash-stream-else_block-inline",
+   "path": "joinslash",
+   "read": "stream",
+   "style": "else_block",
+   "location": "inline",
+   "guard": "none",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(path.join(root, '/', req.url));\n  fs.createReadStream(file).pipe(res);\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/joinslash-stream-else_block-inline__none",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/joinslash-stream-else_block-inline__none",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/joinslash-stream-else_block-inline__none"
+   }
+  },
+  {
+   "program": "joinslash-stream-else_block-inline__prefix",
+   "template": "joinslash-stream-else_block-inline",
+   "path": "joinslash",
+   "read": "stream",
+   "style": "else_block",
+   "location": "inline",
+   "guard": "prefix",
+   "source": "var http = require('http');\nvar fs = require('fs');\nvar path = require('path');\nvar root = path.join(__dirname, 'public');\n\nhttp.createServer(function (req, res) {\n  var file = path.normalize(path.join(root, '/', req.url));\n  if (file.indexOf(root + path.sep) !== 0) { res.statusCode = 403; res.end(); } else { fs.createReadStream(file).pipe(res); }\n}).listen(8080, '127.0.0.1');\n",
+   "detected": {
+    "seed0": true,
+    "seed1": true,
+    "rerun": true
+   },
+   "returncode": {
+    "seed0": 0,
+    "seed1": 0,
+    "rerun": 0
+   },
+   "timed_out": {
+    "seed0": false,
+    "seed1": false,
+    "rerun": false
+   },
+   "succ_log": {
+    "seed0": "path_traversal is detected in <package>/results/runs/eval-seed0/progs/joinslash-stream-else_block-inline__prefix",
+    "seed1": "path_traversal is detected in <package>/results/runs/eval-seed1/progs/joinslash-stream-else_block-inline__prefix",
+    "rerun": "path_traversal is detected in <package>/results/runs/eval-seed0-rerun/progs/joinslash-stream-else_block-inline__prefix"
+   }
+  }
+ ],
+ "chart": [
+  {
+   "guard": "none",
+   "style": null,
+   "reported": 24,
+   "of": 24
+  },
+  {
+   "guard": "prefix",
+   "style": null,
+   "reported": 24,
+   "of": 24
+  },
+  {
+   "guard": "dotdot",
+   "style": null,
+   "reported": 24,
+   "of": 24
+  },
+  {
+   "guard": "basename",
+   "style": null,
+   "reported": 24,
+   "of": 24
+  },
+  {
+   "guard": "constant",
+   "style": "early_return",
+   "reported": 12,
+   "of": 12
+  },
+  {
+   "guard": "constant",
+   "style": "else_block",
+   "reported": 0,
+   "of": 12
+  }
+ ],
+ "hero": "join-readfile-else_block-inline__prefix",
+ "guards": [
+  "none",
+  "prefix",
+  "dotdot",
+  "basename",
+  "constant"
+ ],
+ "runs": {
+  "seed0": "eval-seed0",
+  "seed1": "eval-seed1",
+  "rerun": "eval-seed0-rerun"
+ },
+ "data_sha256": "52d5bc63e406f1bde5e60b29d6abc4ec1ad3f4cf7c9168f6b02e94fd87f28148"
+}

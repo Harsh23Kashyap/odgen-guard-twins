@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Guard twins for ODGen: does a traversal check change the verdict?</title>
+  <meta name="description" content="An independent study of ODGen. On authored Node.js file servers, a check that blocks path traversal did not change ODGen's path traversal verdict.">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <p class="mast-title">Guard twins for ODGen</p>
+    <p class="mast-note">Independent study of ODGen, USENIX Security 2022</p>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="question">
+      <div class="hero-text">
+        <h1 id="question">Does blocking path traversal change ODGen's verdict?</h1>
+        <dl class="pair-list facts">
+          <dt>The paper</dt>
+          <dd>ODGen queries an object dependence graph of a Node.js package for flows from input to dangerous calls; its path sensitivity is partial (Section 7, page 13).</dd>
+          <dt>Our finding</dt>
+          <dd>The twin with a prefix check was still reported in <strong class="figure">24 of 24</strong> authored file server templates: rate 1.0, exact 95% interval 0.858 to 1.0.</dd>
+          <dt>Control</dt>
+          <dd>A constant <code>true</code> guard in if/else form, where the read cannot run: 0 of 12 reported.</dd>
+        </dl>
+        <p class="hero-action"><a class="action" href="#bench">Inspect the twins</a></p>
+      </div>
+      <figure class="hero-case">
+        <p id="status" class="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+        <div id="error" class="error" hidden>
+          <p>The saved results (data.json) did not load, so the program listings, the chart and the bench are missing. The text on this page does not depend on them.</p>
+          <button id="retry" type="button">Retry</button>
+        </div>
+        <div id="hero-listing" class="hero-listing listing-host" role="region" aria-label="Saved program listing" tabindex="0"></div>
+        <figcaption>Saved program: prefix twin of join-readfile-else_block-inline, seed 0. Blue line: the planted flow from <code>req.url</code> to the read.</figcaption>
+      </figure>
+    </section>
+
+    <section class="halves" aria-label="The paper and our study">
+      <article class="half" aria-labelledby="paper-h">
+        <h2 id="paper-h">The paper: ODGen on npm packages</h2>
+        <h3>What it set out to do</h3>
+        <p>Find path traversal and other flaws in Node.js packages by tracing objects from untrusted input to a dangerous call.</p>
+        <h3>Its method in plain terms</h3>
+        <p>ODGen interprets a package without running it, builds a graph of its JavaScript objects and asks whether a request value such as <code>req.url</code> reaches a sink such as a file read. The paper traces 10 of 10 checked path traversal false positives to unsolvable constraints (Table 8, page 11).</p>
+        <h3>Reproduction: 3 listed packages, 120 s timeout</h3>
+        <p>ODGen reported 3 of 3 path traversal packages from the authors' list. The artifact expects 30 of 30; the other 27 did not run.</p>
+      </article>
+      <article class="half" aria-labelledby="ours-h">
+        <h2 id="ours-h">Our extension: guard twins on 120 authored programs</h2>
+        <h3>What we added</h3>
+        <p>24 file server templates with 5 twins each, differing only in the guard before the read: none, a prefix check, a <code>..</code> rejection, <code>path.basename</code>, a constant <code>true</code>. 120 programs, frozen before any run.</p>
+        <h3>Result: 24 templates, seed 0, clean rerun</h3>
+        <p>Prefix twin: reported in 24 of 24 informative templates, rate 1.0, exact 95% interval 0.858 to 1.0, a tie with the unguarded twin (24 of 24) under the sealed margin of 0.2. The <code>..</code> rejection and <code>path.basename</code>: 24 of 24 each.</p>
+        <h3>Control: 12 if/else templates, constant guard</h3>
+        <p>Read in a branch that cannot run: 0 of 12 reported (exact 95% interval 0 to 0.265). A constant condition drops the branch; a condition on <code>req.url</code> keeps both. This agrees with the limit the paper states.</p>
+      </article>
+    </section>
+
+    <div id="app" hidden>
+      <section class="chart" aria-labelledby="chart-h">
+        <h2 id="chart-h">Reported by guard twin: 24 templates, seed 0</h2>
+        <ol id="bars" class="bars"></ol>
+        <p class="note">Same counts under seed 1 and the clean rerun. The early-return constant guard is exploratory.</p>
+      </section>
+
+      <section class="bench" id="bench" aria-labelledby="bench-h">
+        <h2 id="bench-h">Twin bench: one template, five guards</h2>
+        <p class="lede">Pick a template and a twin: the exact program ODGen read, its verdict in each run and its succ.log line.</p>
+        <div class="bench-controls">
+          <div class="field">
+            <label for="template">Template</label>
+            <select id="template" aria-describedby="template-desc"></select>
+            <p id="template-desc" class="template-desc"></p>
+          </div>
+          <fieldset class="twins">
+            <legend>Twin</legend>
+            <div id="twin-options" class="twin-options"></div>
+          </fieldset>
+        </div>
+        <div class="bench-main">
+          <div id="listing" class="listing-region listing-host" role="region" aria-label="Program listing" tabindex="0"></div>
+          <div class="margin">
+            <h3 id="evidence-h">Evidence for this twin</h3>
+            <dl class="pair-list evidence">
+              <dt>Verdict</dt><dd>seed 0: <span id="verdict-seed0"></span>; seed 1: <span id="verdict-seed1"></span>; clean rerun: <span id="verdict-rerun"></span></dd>
+              <dt>ODGen exit</dt><dd id="exit"></dd>
+              <dt>succ.log, seed 0</dt><dd><div class="succ-region" role="region" aria-label="succ.log line, seed 0" tabindex="0"><code id="succ" class="succ"></code></div></dd>
+            </dl>
+          </div>
+        </div>
+        <div class="bench-lower stack-grid">
+          <div class="compare">
+            <div class="field">
+              <label for="compare" class="field-head">Compare with another twin</label>
+              <select id="compare"></select>
+            </div>
+            <p id="compare-result" class="compare-result" aria-live="polite"></p>
+            <button id="export" class="primary" type="button">Download this comparison</button>
+          </div>
+          <div class="walk">
+            <h3>All five twins</h3>
+            <div class="walk-controls">
+              <button id="play" type="button">Step through</button>
+              <button id="pause" type="button">Pause</button>
+              <p id="playstate" class="playstate" aria-live="polite">stopped</p>
+            </div>
+            <ol id="walk-list" class="walk-list"></ol>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="more" aria-labelledby="more-h">
+      <h2 id="more-h">Details</h2>
+      <details>
+        <summary>What the application does</summary>
+        <p>The 24 templates come from 3 path families, 2 read styles, 2 guard styles and 2 locations. The bench shows the 120 programs from the frozen cohort, grouped into their 24 templates. For each twin it shows the source ODGen read, the verdict under seed 0, seed 1 and the clean rerun of seed 0, the exit status and the succ.log line. The comparison download is a JSON file with the data hash, the package version and the claim ids, and a bundled checker, <code>website/tools/check_export.py</code>, accepts it only if every verdict in it matches the raw detections.</p>
+      </details>
+      <details>
+        <summary>What we extended and measured</summary>
+        <p>Guard sensitivity on authored twins. The prediction, sealed before the runs, was that the prefix twin is reported at a rate of at least 0.8 among templates whose unguarded twin is reported. It was: 24 of 24, exact 95% interval 0.858 to 1.0, with the floor of 20 informative templates met. Both paired comparisons, prefix against the <code>..</code> rejection and prefix against <code>path.basename</code>, had 0 discordant pairs, below the floor of 6, so they are inconclusive (exact McNemar p = 1.0, Holm-adjusted 1.0).</p>
+        <p>Exploratory: a constant <code>true</code> guard that ends in <code>return</code> was reported in 12 of 12 programs, although the read after it cannot run. The same pattern, 4 of 4, showed up on the development slice before the seal.</p>
+      </details>
+      <details>
+        <summary>What we replicated</summary>
+        <p>Only a development slice of the paper's path traversal re-detection: 3 of 3 packages reported at the 120 s timeout, against 30 of 30 expected for the full list. The other 27 path traversal packages, the 13 XSS and 24 IPT packages and the authors' dataset zip did not run.</p>
+      </details>
+      <details>
+        <summary>Methods and limits</summary>
+        <p>ODGen at commit c5157ee9f560a93364708ff2276dba71d1967cc3, run on each program with the path traversal query. A program counts as reported when its succ.log contains "is detected in". Per run, 108 of 120 programs were reported, with 0 nonzero exits and 0 timeouts, and ODGen took 0.902 to 1.832 s per program under seed 0 (median 1.248 s). Intervals are exact Clopper-Pearson intervals.</p>
+        <ul>
+          <li>The programs are ours: 24 small templates with one read each. The result describes ODGen at this commit on these programs, not how often real npm packages carry such checks.</li>
+          <li>We did not check that each reported path is the read the guard protects.</li>
+          <li>No second analyzer ran on the same 120 programs, so this cannot say whether guard blindness is specific to ODGen.</li>
+          <li>Our setup differs from the authors': a laptop instead of their server, public npm tarballs instead of their zip, and the 120 s timeout from the artifact scripts instead of the 30 s in the paper text.</li>
+          <li>Not run: the seed 1 clean rerun, a second analyzer, guarded variants of real packages, the other 27 path traversal packages, the 13 XSS and 24 IPT packages, the authors' dataset zip and the 30 s timeout.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Checks, evidence labels and files</summary>
+        <p>A clean rerun of seed 0 reproduced all 120 decisions, with 0 flipped. 0 of 120 decisions changed between PYTHONHASHSEED 0 and 1. A separately written validator passed 33 of 33 checks and rejected 11 of 11 planted corruptions.</p>
+        <p>Seed 0 results are labelled clean rerun. The seed comparison is labelled separately implemented local validation. The baseline and the timings are labelled actual local execution, and the cohort locally frozen. The claims and their evidence files are listed in the package's claims.json; the counts behind the chart and the bench come from results/runs/*/detections.json through a checked projection.</p>
+      </details>
+      <details>
+        <summary>Sources and licenses</summary>
+        <ul>
+          <li>Paper: Song Li, Mingqing Kang, Jianwei Hou and Yinzhi Cao, <a href="https://www.usenix.org/system/files/sec22-li-song.pdf">Mining Node.js Vulnerabilities via Object Dependence Graph and Query</a>, USENIX Security 2022.</li>
+          <li>Code: <a href="https://github.com/Song-Li/ODGen">github.com/Song-Li/ODGen</a>. It has no LICENSE file, so none of its code is copied here; the programs on this page are our own.</li>
+          <li>Design review used the Unslop signs list by Damir Sokolovsky, CC BY 4.0.</li>
+        </ul>
+      </details>
+    </section>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of Mining Node.js Vulnerabilities via Object Dependence Graph and Query; not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

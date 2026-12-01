@@ -1,0 +1,9 @@
+{
+ "slug": "study-064",
+ "institution": "Johns Hopkins University",
+ "area": "software security: Node.js vulnerability detection",
+ "accent": "#0a43ff",
+ "type_pairing": "Charter headings and text / Menlo source lines, verdicts and figures / Avenir Next labels",
+ "archetype": "listing-margin split: question, paper statement, our finding and control beside one saved program listing with a margin verdict, then the paper half beside our half under setting-named headings, one six-bar reported-by-guard chart, a twin bench with template list, twin switch, evidence listing, compare, step-through and export, then closed disclosures",
+ "signature": "taint wire: a ballpoint blue gutter line from the req.url line to the file read, solid when ODGen reported the program and dashed grey when it did not"
+}

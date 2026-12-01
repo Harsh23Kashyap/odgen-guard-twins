@@ -1,0 +1,357 @@
+{
+ "validator": "validate/validate_extension.py",
+ "label": "separately implemented local validation",
+ "inputs": {
+  "results/runs/eval-seed0/detections.json": "6e6e2e13a415b68c6d2bf4803e1400201ba9a428fb2d466f2f0fa3b232fc7910",
+  "results/runs/eval-seed0/analysis.json": "98dc51d522cd787d9d34d5cacbc5d2c878479fd5cf4d6f7de5a65e9ccddc7be8",
+  "results/runs/eval-seed0/progress.jsonl": "c78a1f740763626d912a5e765eef0a3f9f8666c5a7acfab557805e40411097ce",
+  "results/runs/eval-seed0/work/<program>/logs/succ.log (sorted, combined)": "eca01fb48fb0e50a9f4f1573c3fc5f4db2d70e055c7439381fefb8a0afa55b5a",
+  "results/runs/eval-seed0/receipts/<program>.json.gz (sorted, combined)": "77dfd49f329217aa3396e5074b787ec240875bcbc87d638ebf7ac0e65f807228",
+  "results/runs/eval-seed1/detections.json": "5ececd4ed3e83e41f77fdc50f9cff90c1cb65b3af57bd325d399bdf37060a356",
+  "results/runs/eval-seed1/analysis.json": "98dc51d522cd787d9d34d5cacbc5d2c878479fd5cf4d6f7de5a65e9ccddc7be8",
+  "results/runs/eval-seed1/progress.jsonl": "4ee8222707ca88cce73be14abc5aadf6462cefce5f146ebd382ac46fc13eb46f",
+  "results/runs/eval-seed1/work/<program>/logs/succ.log (sorted, combined)": "f09cd570203c10addfb79210b8330f137ac22c9159b20adc602c01a5453e968c",
+  "results/runs/eval-seed1/receipts/<program>.json.gz (sorted, combined)": "f0ac30cb2bf6c0a0454884c1d8869d3a4b1ae2519117939714cd6973efe9786b",
+  "results/extension-run.json": "0fd2e620d76f122e520b11d5e201a5f637eed296748c472cd942dec15e631408",
+  "PROTOCOL.md": "6b8530bda47019bc4b28a88b528158c2957aef3df24f24bbd3f37b60cd3548f7"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "eval-seed0: run header",
+   "ok": true,
+   "detail": "mode eval, seed 0, entry_timeout 120"
+  },
+  {
+   "name": "eval-seed0: membership: 120 unique programs equal the protocol cohort (24 templates x 5 guards)",
+   "ok": true,
+   "detail": "120 records, 120 unique, missing [], extra []"
+  },
+  {
+   "name": "eval-seed0: identity: template, family, read, style, location, guard and seed agree with the program id",
+   "ok": true,
+   "detail": "0 mismatched"
+  },
+  {
+   "name": "eval-seed0: split: no development-slice family or path expression in the cohort",
+   "ok": true,
+   "detail": "dotprefix expression absent from every index.js"
+  },
+  {
+   "name": "eval-seed0: files: one program, one receipt and one work directory per record",
+   "ok": true,
+   "detail": "progs 120, receipts 120, work 120"
+  },
+  {
+   "name": "eval-seed0: order: detections.json records equal progress.jsonl line by line",
+   "ok": true,
+   "detail": "120 progress lines"
+  },
+  {
+   "name": "eval-seed0: programs: each index.js carries its family expression, read, location, guard text and style",
+   "ok": true,
+   "detail": "0 of 120 differ []"
+  },
+  {
+   "name": "eval-seed0: hashes: receipt input sha256 equals the program files on disk",
+   "ok": true,
+   "detail": "0 of 120 differ []"
+  },
+  {
+   "name": "eval-seed0: receipts: ODGen flags -t path_traversal -maq --timeout 120 and cwd work/<program>",
+   "ok": true,
+   "detail": "0 differ []"
+  },
+  {
+   "name": "eval-seed0: receipts: returncode, timed_out and seconds equal the record",
+   "ok": true,
+   "detail": "0 differ []"
+  },
+  {
+   "name": "eval-seed0: detections recomputed from succ.log ('is detected in', exit 0, no timeout)",
+   "ok": true,
+   "detail": "0 of 120 differ []"
+  },
+  {
+   "name": "eval-seed0: succ.log names the program it belongs to",
+   "ok": true,
+   "detail": "0 differ []"
+  },
+  {
+   "name": "eval-seed0: failure handling: at most 2 of 120 programs errored",
+   "ok": true,
+   "detail": "0 errored"
+  },
+  {
+   "name": "eval-seed0: analysis.json equals the recomputed analysis (every count, interval, p-value, verdict)",
+   "ok": true,
+   "detail": "keys ['by_guard_and_style', 'informative', 'mechanism', 'paired', 'primary', 'templates']"
+  },
+  {
+   "name": "eval-seed1: run header",
+   "ok": true,
+   "detail": "mode eval, seed 1, entry_timeout 120"
+  },
+  {
+   "name": "eval-seed1: membership: 120 unique programs equal the protocol cohort (24 templates x 5 guards)",
+   "ok": true,
+   "detail": "120 records, 120 unique, missing [], extra []"
+  },
+  {
+   "name": "eval-seed1: identity: template, family, read, style, location, guard and seed agree with the program id",
+   "ok": true,
+   "detail": "0 mismatched"
+  },
+  {
+   "name": "eval-seed1: split: no development-slice family or path expression in the cohort",
+   "ok": true,
+   "detail": "dotprefix expression absent from every index.js"
+  },
+  {
+   "name": "eval-seed1: files: one program, one receipt and one work directory per record",
+   "ok": true,
+   "detail": "progs 120, receipts 120, work 120"
+  },
+  {
+   "name": "eval-seed1: order: detections.json records equal progress.jsonl line by line",
+   "ok": true,
+   "detail": "120 progress lines"
+  },
+  {
+   "name": "eval-seed1: programs: each index.js carries its family expression, read, location, guard text and style",
+   "ok": true,
+   "detail": "0 of 120 differ []"
+  },
+  {
+   "name": "eval-seed1: hashes: receipt input sha256 equals the program files on disk",
+   "ok": true,
+   "detail": "0 of 120 differ []"
+  },
+  {
+   "name": "eval-seed1: receipts: ODGen flags -t path_traversal -maq --timeout 120 and cwd work/<program>",
+   "ok": true,
+   "detail": "0 differ []"
+  },
+  {
+   "name": "eval-seed1: receipts: returncode, timed_out and seconds equal the record",
+   "ok": true,
+   "detail": "0 differ []"
+  },
+  {
+   "name": "eval-seed1: detections recomputed from succ.log ('is detected in', exit 0, no timeout)",
+   "ok": true,
+   "detail": "0 of 120 differ []"
+  },
+  {
+   "name": "eval-seed1: succ.log names the program it belongs to",
+   "ok": true,
+   "detail": "0 differ []"
+  },
+  {
+   "name": "eval-seed1: failure handling: at most 2 of 120 programs errored",
+   "ok": true,
+   "detail": "0 errored"
+  },
+  {
+   "name": "eval-seed1: analysis.json equals the recomputed analysis (every count, interval, p-value, verdict)",
+   "ok": true,
+   "detail": "keys ['by_guard_and_style', 'informative', 'mechanism', 'paired', 'primary', 'templates']"
+  },
+  {
+   "name": "extension-run.json counts for eval-seed0",
+   "ok": true,
+   "detail": "reported 108 of 120"
+  },
+  {
+   "name": "extension-run.json counts for eval-seed1",
+   "ok": true,
+   "detail": "reported 108 of 120"
+  },
+  {
+   "name": "seed 0 against seed 1: flip count equals extension-run.json",
+   "ok": true,
+   "detail": "0 of 120 flipped"
+  },
+  {
+   "name": "protocol outcome recomputed under both seeds equals extension-run.json",
+   "ok": true,
+   "detail": "recomputed ['A'], recorded A"
+  },
+  {
+   "name": "receipt total equals extension-run.json",
+   "ok": true,
+   "detail": "240 receipts"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder two records",
+   "rejected": true,
+   "failed_checks": [
+    "eval-seed0: order: detections.json records equal progress.jsonl line by line"
+   ]
+  },
+  {
+   "name": "swap the outcomes of two programs",
+   "rejected": true,
+   "failed_checks": [
+    "eval-seed0: detections recomputed from succ.log ('is detected in', exit 0, no timeout)",
+    "eval-seed0: analysis.json equals the recomputed analysis (every count, interval, p-value, verdict)",
+    "extension-run.json counts for eval-seed0"
+   ]
+  },
+  {
+   "name": "score change: primary rate 23/24 in analysis.json",
+   "rejected": true,
+   "failed_checks": [
+    "eval-seed0: analysis.json equals the recomputed analysis (every count, interval, p-value, verdict)"
+   ]
+  },
+  {
+   "name": "score change: one program's seconds",
+   "rejected": true,
+   "failed_checks": [
+    "eval-seed0: receipts: returncode, timed_out and seconds equal the record"
+   ]
+  },
+  {
+   "name": "membership change: drop one program",
+   "rejected": true,
+   "failed_checks": [
+    "eval-seed0: membership: 120 unique programs equal the protocol cohort (24 templates x 5 guards)",
+    "eval-seed0: files: one program, one receipt and one work directory per record",
+    "eval-seed0: analysis.json equals the recomputed analysis (every count, interval, p-value, verdict)"
+   ]
+  },
+  {
+   "name": "membership change: development-slice program in the cohort",
+   "rejected": true,
+   "failed_checks": [
+    "eval-seed0: membership: 120 unique programs equal the protocol cohort (24 templates x 5 guards)",
+    "eval-seed0: split: no development-slice family or path expression in the cohort",
+    "eval-seed0: files: one program, one receipt and one work directory per record"
+   ]
+  },
+  {
+   "name": "label flip: constant else_block twin marked reported",
+   "rejected": true,
+   "failed_checks": [
+    "eval-seed0: detections recomputed from succ.log ('is detected in', exit 0, no timeout)",
+    "eval-seed0: analysis.json equals the recomputed analysis (every count, interval, p-value, verdict)",
+    "extension-run.json counts for eval-seed0"
+   ]
+  },
+  {
+   "name": "label flip: prefix twin relabelled dotdot",
+   "rejected": true,
+   "failed_checks": [
+    "eval-seed0: identity: template, family, read, style, location, guard and seed agree with the program id",
+    "eval-seed0: analysis.json equals the recomputed analysis (every count, interval, p-value, verdict)",
+    "extension-run.json eval-seed0"
+   ]
+  },
+  {
+   "name": "hash: one index.js edited after the run",
+   "rejected": true,
+   "failed_checks": [
+    "eval-seed0: hashes: receipt input sha256 equals the program files on disk"
+   ]
+  },
+  {
+   "name": "raw output: one succ.log emptied",
+   "rejected": true,
+   "failed_checks": [
+    "eval-seed1: detections recomputed from succ.log ('is detected in', exit 0, no timeout)"
+   ]
+  },
+  {
+   "name": "reported count changed in extension-run.json",
+   "rejected": true,
+   "failed_checks": [
+    "extension-run.json counts for eval-seed0"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 1.0,
+  "primary": {
+   "guard": "prefix",
+   "reported": 24,
+   "of": 24,
+   "rate": 1.0,
+   "ci95": [
+    0.8575264022774743,
+    1.0
+   ],
+   "verdict": "guard-blind",
+   "tie_with_unguarded": true,
+   "by_family": {
+    "concat": {
+     "reported": 8,
+     "of": 8
+    },
+    "join": {
+     "reported": 8,
+     "of": 8
+    },
+    "joinslash": {
+     "reported": 8,
+     "of": 8
+    }
+   },
+   "heterogeneous": false
+  },
+  "outcome": {
+   "eval-seed0": "A",
+   "eval-seed1": "A"
+  },
+  "reported_total": {
+   "eval-seed0": 108,
+   "eval-seed1": 108
+  },
+  "per_guard": {
+   "eval-seed0": {
+    "none": 24,
+    "prefix": 24,
+    "dotdot": 24,
+    "basename": 24,
+    "constant": 12
+   },
+   "eval-seed1": {
+    "none": 24,
+    "prefix": 24,
+    "dotdot": 24,
+    "basename": 24,
+    "constant": 12
+   }
+  },
+  "constant_else_block": {
+   "reported": 0,
+   "of": 12,
+   "ci95": [
+    0.0,
+    0.2646484693970512
+   ]
+  },
+  "paired": {
+   "prefix_vs_dotdot": {
+    "only_prefix": 0,
+    "only_dotdot": 0,
+    "p_exact": 1.0,
+    "conclusive": false,
+    "p_holm": 1.0
+   },
+   "prefix_vs_basename": {
+    "only_prefix": 0,
+    "only_basename": 0,
+    "p_exact": 1.0,
+    "conclusive": false,
+    "p_holm": 1.0
+   }
+  }
+ },
+ "not_validated": [
+  "whether each reported path in ODGen's logs is the read the guard protects",
+  "whether the authored programs are representative of real npm servers"
+ ]
+}

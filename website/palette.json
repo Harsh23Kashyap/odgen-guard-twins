@@ -1,0 +1,28 @@
+{
+ "pairs": [
+  {"name": "light ink on paper", "fg": "#1c1e22", "bg": "#fbfaf7", "kind": "text"},
+  {"name": "light secondary on paper", "fg": "#474b54", "bg": "#fbfaf7", "kind": "text"},
+  {"name": "light muted on paper", "fg": "#5a5f69", "bg": "#fbfaf7", "kind": "text"},
+  {"name": "light ink on listing panel", "fg": "#1c1e22", "bg": "#f1f0eb", "kind": "text"},
+  {"name": "light muted on listing panel", "fg": "#5a5f69", "bg": "#f1f0eb", "kind": "text"},
+  {"name": "light ballpoint text on paper", "fg": "#0a43ff", "bg": "#fbfaf7", "kind": "text"},
+  {"name": "light ballpoint text on listing panel", "fg": "#0a43ff", "bg": "#f1f0eb", "kind": "text"},
+  {"name": "light button text on ballpoint", "fg": "#ffffff", "bg": "#0a43ff", "kind": "text"},
+  {"name": "light wire on listing panel", "fg": "#0a43ff", "bg": "#f1f0eb", "kind": "ui"},
+  {"name": "light neutral bar on paper", "fg": "#7a7f89", "bg": "#fbfaf7", "kind": "ui"},
+  {"name": "light dashed wire on listing panel", "fg": "#7a7f89", "bg": "#f1f0eb", "kind": "ui"},
+  {"name": "light control border on paper", "fg": "#7a7f89", "bg": "#fbfaf7", "kind": "ui"},
+  {"name": "dark ink on paper", "fg": "#e9eaee", "bg": "#111317", "kind": "text"},
+  {"name": "dark secondary on paper", "fg": "#b9bdc6", "bg": "#111317", "kind": "text"},
+  {"name": "dark muted on paper", "fg": "#a0a5ae", "bg": "#111317", "kind": "text"},
+  {"name": "dark ink on listing panel", "fg": "#e9eaee", "bg": "#1a1d23", "kind": "text"},
+  {"name": "dark muted on listing panel", "fg": "#a0a5ae", "bg": "#1a1d23", "kind": "text"},
+  {"name": "dark ballpoint text on paper", "fg": "#8ea6ff", "bg": "#111317", "kind": "text"},
+  {"name": "dark ballpoint text on listing panel", "fg": "#8ea6ff", "bg": "#1a1d23", "kind": "text"},
+  {"name": "dark button text on ballpoint", "fg": "#111317", "bg": "#8ea6ff", "kind": "text"},
+  {"name": "dark wire on listing panel", "fg": "#8ea6ff", "bg": "#1a1d23", "kind": "ui"},
+  {"name": "dark neutral bar on paper", "fg": "#858a94", "bg": "#111317", "kind": "ui"},
+  {"name": "dark dashed wire on listing panel", "fg": "#858a94", "bg": "#1a1d23", "kind": "ui"},
+  {"name": "dark control border on paper", "fg": "#858a94", "bg": "#111317", "kind": "ui"}
+ ]
+}

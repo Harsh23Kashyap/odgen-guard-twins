@@ -1,0 +1,124 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "text": "ODGen still reported path traversal after a prefix check that blocks traversal: the prefix-guarded twin was reported in 24 of 24 informative templates, rate 1.0, exact 95% interval 0.858 to 1.0.",
+   "label": "clean rerun",
+   "evidence": ["results/runs/eval-seed0/analysis.json#/primary", "results/rerun.json#/runs/eval-seed0-rerun/primary", "results/extension-validation.json#/recomputed/primary"],
+   "display_values": ["24", "24", "1.0", "95", "0.858", "1.0"]
+  },
+  {
+   "id": "C2",
+   "text": "The precision floor of 20 informative templates was met: 24 of 24 templates were informative.",
+   "label": "clean rerun",
+   "evidence": ["results/runs/eval-seed0/analysis.json#/informative", "PROTOCOL.md"],
+   "display_values": ["20", "24", "24"]
+  },
+  {
+   "id": "C3",
+   "text": "The lower bound 0.858 is at or above 0.8, so the prefix twin ties the unguarded twin under the sealed margin of 0.2.",
+   "label": "clean rerun",
+   "evidence": ["results/runs/eval-seed0/analysis.json#/primary/tie_with_unguarded", "PROTOCOL.md"],
+   "display_values": ["0.858", "0.8", "0.2"]
+  },
+  {
+   "id": "C4",
+   "text": "By path family: concat 8 of 8, join 8 of 8, joinslash 8 of 8.",
+   "label": "clean rerun",
+   "evidence": ["results/runs/eval-seed0/analysis.json#/primary/by_family"],
+   "display_values": ["8", "8", "8", "8", "8", "8"]
+  },
+  {
+   "id": "C5",
+   "text": "Positive control: the unguarded twin was reported in 24 of 24 templates.",
+   "label": "clean rerun",
+   "evidence": ["results/extension-validation.json#/recomputed/per_guard/eval-seed0/none", "results/runs/eval-seed0/analysis.json#/informative"],
+   "display_values": ["24", "24"]
+  },
+  {
+   "id": "C6",
+   "text": "Negative control: with a constant true guard in if/else form, where the read cannot run, ODGen reported 0 of 12 programs (exact 95% interval 0 to 0.265).",
+   "label": "clean rerun",
+   "evidence": ["results/runs/eval-seed0/analysis.json#/by_guard_and_style/constant~1else_block", "results/extension-validation.json#/recomputed/constant_else_block"],
+   "display_values": ["0", "12", "95", "0", "0.265"]
+  },
+  {
+   "id": "C7",
+   "text": "The '..' check was reported in 24 of 24 templates, and replacing req.url with path.basename(req.url) was reported in 24 of 24.",
+   "label": "clean rerun",
+   "evidence": ["results/runs/eval-seed0/analysis.json#/by_guard_and_style", "results/extension-validation.json#/recomputed/per_guard/eval-seed0"],
+   "display_values": ["24", "24", "24", "24"]
+  },
+  {
+   "id": "C8",
+   "text": "Both paired guard comparisons had 0 discordant pairs, below the floor of 6, so they are inconclusive (exact McNemar p = 1.0, Holm-adjusted 1.0).",
+   "label": "clean rerun",
+   "evidence": ["results/runs/eval-seed0/analysis.json#/paired", "PROTOCOL.md"],
+   "display_values": ["0", "6", "1.0", "1.0"]
+  },
+  {
+   "id": "C9",
+   "text": "Exploratory: a constant true guard that ends in return was reported in 12 of 12 programs, a pattern first seen on the development slice (4 of 4) before the seal.",
+   "label": "clean rerun",
+   "evidence": ["results/runs/eval-seed0/analysis.json#/by_guard_and_style/constant~1early_return", "results/exposure-ledger.md"],
+   "display_values": ["12", "12", "4", "4"]
+  },
+  {
+   "id": "C10",
+   "text": "Per run, 108 of 120 programs were reported, with 0 nonzero exits and 0 timeouts; ODGen took 0.902 to 1.832 s per program under seed 0 (median 1.248 s).",
+   "label": "actual local execution",
+   "evidence": ["results/extension-run.json#/runs/0", "results/runs/eval-seed0/detections.json"],
+   "display_values": ["108", "120", "0", "0", "0.902", "1.832", "0", "1.248"]
+  },
+  {
+   "id": "C11",
+   "text": "The cohort is 24 authored templates (3 path families, 2 read styles, 2 guard styles, 2 locations), each with 5 guard twins, 120 programs in all.",
+   "label": "locally frozen",
+   "evidence": ["PROTOCOL.md", "results/freeze.json"],
+   "display_values": ["24", "3", "2", "2", "2", "5", "120"]
+  },
+  {
+   "id": "C12",
+   "text": "0 of 120 decisions changed between PYTHONHASHSEED 0 and 1.",
+   "label": "separately implemented local validation",
+   "evidence": ["results/extension-run.json#/seed_flips", "results/extension-validation.json#/recomputed/per_guard"],
+   "display_values": ["0", "120", "0", "1"]
+  },
+  {
+   "id": "C13",
+   "text": "A separately written validator passed 33 of 33 checks and rejected 11 of 11 planted corruptions.",
+   "label": "separately implemented local validation",
+   "evidence": ["results/extension-validation.json#/checks", "results/extension-validation.json#/corruption_tests"],
+   "display_values": ["33", "33", "11", "11"]
+  },
+  {
+   "id": "C14",
+   "text": "A clean rerun of seed 0 reproduced all 120 detection decisions (0 flipped) and a byte-identical analysis.json.",
+   "label": "clean rerun",
+   "evidence": ["results/rerun.json#/runs/eval-seed0-rerun"],
+   "display_values": ["0", "120", "0"]
+  },
+  {
+   "id": "C15",
+   "text": "Baseline: ODGen reported 3 of 3 real path traversal packages from the authors' list at a 120 s timeout; the artifact expects 30 of 30 for the full list.",
+   "label": "actual local execution",
+   "evidence": ["results/baseline/pt-slice-seed0-attempt2/detections.json", "BASELINE_FIDELITY.md"],
+   "display_values": ["3", "3", "120", "30", "30"]
+  },
+  {
+   "id": "C16",
+   "text": "The paper itself says path sensitivity is partial (Section 7, page 13) and attributes 10 of 10 checked path traversal false positives to unsolvable constraints (Table 8, page 11); the result agrees with it.",
+   "label": "clean rerun",
+   "label_note": "The label covers this package's measurement. The section, table, page and 10 of 10 figures are citations of the paper (https://www.usenix.org/system/files/sec22-li-song.pdf, sha256 b97cb801e7c872e926460ec4913f76f83c62f977c38f46717d6620e6c0095365), read from GAP.md, not results of this package.",
+   "evidence": ["GAP.md", "results/runs/eval-seed0/analysis.json#/mechanism"],
+   "display_values": ["7", "13", "10", "10", "8", "11"]
+  },
+  {
+   "id": "C17",
+   "text": "Not run: the seed 1 clean rerun, a second analyzer on the same 120 programs, guarded variants of real packages, the other 27 path traversal packages, the 13 XSS and 24 IPT packages, the authors' dataset zip and the 30 s timeout from the paper text.",
+   "label": "unrun",
+   "evidence": ["results/rerun.json#/environment", "PROTOCOL.md"],
+   "display_values": ["1", "120", "27", "13", "24", "30"]
+  }
+ ]
+}

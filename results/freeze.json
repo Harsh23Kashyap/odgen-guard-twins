@@ -1,0 +1,17 @@
+{
+ "label": "protocol",
+ "sealed_at": "2026-12-01T19:11:09+0530",
+ "files": {
+  "PROTOCOL.md": "6b8530bda47019bc4b28a88b528158c2957aef3df24f24bbd3f37b60cd3548f7",
+  "environment/.python-version": "cceb67c37b42f24a65f2ec9083a02062a80b581910b3542576e9a220d1f35dc8",
+  "environment/esprima-package-lock.json": "51b8e1440143d1a738df0cb333fc09d1e9dfff500c984daf1d74de753fdd933e",
+  "environment/pyproject.toml": "ed68e7aa19de7752e0c8d06654ce226fe0b793210493afc8c605d99665922711",
+  "environment/uv.lock": "7a85248a904fc74b1a386365a9c0b4e9c3af30657be4ddb627a5e9ae5f1cff85",
+  "scripts/analyze.py": "061bd29856014f287fb12a4b490cc35c47db2b63b3e9459a1d49c12d049f7ecd",
+  "scripts/run_odgen.py": "2d042860b549e9da476a4500778398fc7eb83fe315ff9792806e23eac2f3822d",
+  "src/variants.py": "275deead77c33e8ae9da7dd009b84ec586fc545938045316411abc89dba482b5",
+  "tests/test_analyze.py": "c256f6dc79cf1823d42227feeebc009323272ccfcddb58170b71034be65e774f",
+  "tests/test_runner.py": "7faca1958075d1b727eae27fd62d5a52e239b978e7fb91cd65ee1efd40ffcb95",
+  "tests/test_variants.py": "bcc69c417732c80a7429c8157b9f151239b5fc5e37ab71a1acfb99336866c678"
+ }
+}

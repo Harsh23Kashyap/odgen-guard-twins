@@ -1,0 +1,114 @@
+{
+ "templates": 24,
+ "informative": 24,
+ "primary": {
+  "guard": "prefix",
+  "reported": 24,
+  "of": 24,
+  "rate": 1.0,
+  "ci95": [
+   0.8575264022774742,
+   1.0
+  ],
+  "verdict": "guard-blind",
+  "tie_with_unguarded": true,
+  "by_family": {
+   "concat": {
+    "reported": 8,
+    "of": 8
+   },
+   "join": {
+    "reported": 8,
+    "of": 8
+   },
+   "joinslash": {
+    "reported": 8,
+    "of": 8
+   }
+  },
+  "heterogeneous": false
+ },
+ "by_guard_and_style": {
+  "prefix/early_return": {
+   "reported": 12,
+   "of": 12,
+   "ci95": [
+    0.7353515306029486,
+    1.0
+   ]
+  },
+  "prefix/else_block": {
+   "reported": 12,
+   "of": 12,
+   "ci95": [
+    0.7353515306029486,
+    1.0
+   ]
+  },
+  "dotdot/early_return": {
+   "reported": 12,
+   "of": 12,
+   "ci95": [
+    0.7353515306029486,
+    1.0
+   ]
+  },
+  "dotdot/else_block": {
+   "reported": 12,
+   "of": 12,
+   "ci95": [
+    0.7353515306029486,
+    1.0
+   ]
+  },
+  "basename/early_return": {
+   "reported": 12,
+   "of": 12,
+   "ci95": [
+    0.7353515306029486,
+    1.0
+   ]
+  },
+  "basename/else_block": {
+   "reported": 12,
+   "of": 12,
+   "ci95": [
+    0.7353515306029486,
+    1.0
+   ]
+  },
+  "constant/early_return": {
+   "reported": 12,
+   "of": 12,
+   "ci95": [
+    0.7353515306029486,
+    1.0
+   ]
+  },
+  "constant/else_block": {
+   "reported": 0,
+   "of": 12,
+   "ci95": [
+    0.0,
+    0.26464846939705133
+   ]
+  }
+ },
+ "paired": {
+  "prefix_vs_dotdot": {
+   "only_prefix": 0,
+   "only_dotdot": 0,
+   "p_exact": 1.0,
+   "conclusive": false,
+   "p_holm": 1.0
+  },
+  "prefix_vs_basename": {
+   "only_prefix": 0,
+   "only_basename": 0,
+   "p_exact": 1.0,
+   "conclusive": false,
+   "p_holm": 1.0
+  }
+ },
+ "mechanism": "unsolvable-condition explanation supported"
+}

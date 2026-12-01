@@ -1,0 +1,1 @@
+Attempt 1 of the baseline (2026-12-01) crashed in the receipt step after ODGen's first process exited: run_one hashed index.js, which real npm packages do not have. No receipt or detection record was written. The ODGen logs of that first process are kept under work/. Fixed in scripts/run_odgen.py (hash package.json and index.js when present) and rerun as pt-slice-seed0-attempt2.

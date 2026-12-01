@@ -1,0 +1,163 @@
+{
+  "paper": {
+    "title": "Mining Node.js Vulnerabilities via Object Dependence Graph and Query",
+    "version": "USENIX Security 2022 proceedings PDF sec22-li-song.pdf (created 2021-10-05)",
+    "url": "https://www.usenix.org/system/files/sec22-li-song.pdf",
+    "pdf_sha256": "b97cb801e7c872e926460ec4913f76f83c62f977c38f46717d6620e6c0095365"
+  },
+  "depth": "express",
+  "sections_read": [
+    "Cover page",
+    "Abstract",
+    "1 Introduction",
+    "2.1 A Motivating Example (page 3 part)",
+    "4 graph traversals: Table 2, Table 3 and the vulnerability descriptions",
+    "5 Implementation",
+    "6 Evaluation: setup",
+    "6.1 RQ1",
+    "6.2 RQ2 (the reproduced result)",
+    "6.3 RQ3 false positives and false negatives",
+    "6.4 RQ4",
+    "6.5 RQ5",
+    "7 Discussion and Limitation",
+    "Appendix Tables 15, 16 and 17"
+  ],
+  "pages_total": 19,
+  "pages_read": 10,
+  "pages_read_list": [
+    1,
+    2,
+    3,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    19
+  ],
+  "pages_skimmed": 9,
+  "pages_skimmed_list": [
+    4,
+    5,
+    6,
+    7,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "skim_note": "Pages 4 to 7 (rest of 2.1, 2.2 Threat Model, 3 ODG construction and operational semantics), 14 (related work, conclusion), 15 to 17 (references) and 18 (Tables 12 to 14) were skimmed for headings only; nothing is claimed from them.",
+  "figures_total": 11,
+  "tables_total": 17,
+  "figures_inspected": [
+    "Table 5 (page 10, rendered as an image)",
+    "Figure 6 (page 10, rendered as an image)",
+    "Table 6 and Table 7 (page 10, rendered as an image)",
+    "Tables 15, 16 and 17 (page 19, rendered as an image)",
+    "Table 3 (page 8, text extraction)",
+    "Table 4 (page 9, text extraction)",
+    "Table 8, Figure 7 and Figure 8 (pages 11 and 12, text extraction)",
+    "Table 9 and Table 10 (page 12, text extraction; per-type values rebuilt from column order and checked against the totals 189 TP and 67 FN)",
+    "Table 11 and Figure 11 (page 13, text extraction)"
+  ],
+  "code": {
+    "repo": "https://github.com/Song-Li/ODGen",
+    "commit": "c5157ee9f560a93364708ff2276dba71d1967cc3",
+    "license": "no LICENSE file in the repository; README_for_AE_reviewers.md states GPL-2.0; treated as unlicensed for public files",
+    "files_read": [
+      {
+        "path": "odgen.py",
+        "lines": 14
+      },
+      {
+        "path": "src/core/opgen.py (lines 30 to 60)",
+        "lines": 31
+      },
+      {
+        "path": "src/core/checker.py (lines 290 to 365, vul_checking)",
+        "lines": 76
+      },
+      {
+        "path": "src/core/vul_func_lists.py",
+        "lines": 64
+      },
+      {
+        "path": "scripts/path_traversal.sh",
+        "lines": 1
+      },
+      {
+        "path": "scripts/xss.sh",
+        "lines": 1
+      },
+      {
+        "path": "scripts/ipt.sh",
+        "lines": 1
+      },
+      {
+        "path": "install.sh",
+        "lines": 9
+      },
+      {
+        "path": "requirements.txt",
+        "lines": 7
+      },
+      {
+        "path": "INSTALL.md",
+        "lines": 33
+      },
+      {
+        "path": "README.md (first part)",
+        "lines": 35
+      },
+      {
+        "path": "README_for_AE_reviewers.md",
+        "lines": 130
+      },
+      {
+        "path": "lists/path_traversal.list (first 3 lines)",
+        "lines": 3
+      }
+    ]
+  },
+  "excluded": [
+    {
+      "path": "src/core/graph.py",
+      "reason": "graph data structure, 1,895 lines; only the check_ipt flag (line 103) and line 524 of opgen.py were seen; not read at express depth"
+    },
+    {
+      "path": "src/core/checker.py outside lines 290 to 365",
+      "reason": "path tracing helpers not on the rule-matching lines read"
+    },
+    {
+      "path": "src/plugins/",
+      "reason": "abstract interpretation handlers and modeled built-ins; not read at express depth"
+    },
+    {
+      "path": "src/ui/",
+      "reason": "GUI, not used by the command-line run"
+    },
+    {
+      "path": "Dockerfile",
+      "reason": "Docker is not used on this laptop"
+    },
+    {
+      "path": "AE_appendix.pdf",
+      "reason": "not read; README_for_AE_reviewers.md carries the reproduction table"
+    },
+    {
+      "path": "tools/, tests/, builtin_packages/, ubuntu_setup.sh",
+      "reason": "not on the reproduced path"
+    }
+  ],
+  "open_questions": [
+    "The paper says a 30 s timeout is used in practice (page 9); the artifact scripts pass --timeout 120. Which setting does the reproduction use?",
+    "Is the Google Drive zip still downloadable, and do the 67 package versions in Tables 15 to 17 still exist on npm?",
+    "The list files point to ~/packages/<type>/<name@version>/<name@version>; the paths need rewriting to the cache location.",
+    "The artifact scripts run --parallel 24 under screen; this laptop has 14 cores. Do fewer workers change detections through timeouts?",
+    "The artifact README says test order is randomized, so a run may miss packages. How many repeat runs are needed to report a stable count?",
+    "The IPT check is switched by G.check_ipt (opgen.py line 524) and is not in check_vuls; that code path was not read.",
+    "Section 3 (ODG construction and the hybrid branch-sensitivity switch) was skimmed; the object-count threshold for switching is not recorded here."
+  ]
+}

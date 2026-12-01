@@ -1,0 +1,32 @@
+{
+ "slice": [
+  "rollup-plugin-serve-favicon@0.4.7",
+  "rollup-plugin-dev-server@0.4.3",
+  "entryhttp@1.0.0"
+ ],
+ "entry_timeout": 120,
+ "seed": 0,
+ "records": [
+  {
+   "package": "rollup-plugin-serve-favicon@0.4.7",
+   "detected": true,
+   "returncode": 0,
+   "timed_out": false,
+   "seconds": 81.203
+  },
+  {
+   "package": "rollup-plugin-dev-server@0.4.3",
+   "detected": true,
+   "returncode": 0,
+   "timed_out": false,
+   "seconds": 54.258
+  },
+  {
+   "package": "entryhttp@1.0.0",
+   "detected": true,
+   "returncode": 0,
+   "timed_out": false,
+   "seconds": 1.469
+  }
+ ]
+}

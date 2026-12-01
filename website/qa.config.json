@@ -1,0 +1,18 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["odgen-twins-prefs"],
+  "steps": [
+    {"name": "select a stream template", "actions": [{"select": ["#template", "concat-stream-else_block-helper"]}], "expect": [{"text": ["#verdict-seed0", "^reported"]}, {"text": ["#listing", "createReadStream"]}]},
+    {"name": "choose the constant twin", "actions": [{"click": "[data-guard=constant]"}], "expect": [{"text": ["#verdict-seed0", "^not reported"]}, {"count": [".listing.is-not-reported", 1]}]},
+    {"name": "compare with the unguarded twin", "actions": [{"select": ["#compare", "none"]}], "expect": [{"text": ["#compare-result", "^Different verdicts"]}]},
+    {"name": "constant twin with early return", "actions": [{"select": ["#template", "concat-stream-early_return-helper"]}], "expect": [{"text": ["#verdict-seed0", "^reported"]}, {"text": ["#compare-result", "^Same verdict"]}]},
+    {"name": "open the limits", "actions": [{"click": ".more details:nth-of-type(4) summary"}], "expect": [{"visible": ".more details[open] li"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}, {"visible": "#walk-list li"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "colorSchemes": ["dark"],
+  "minTabStops": 8
+}

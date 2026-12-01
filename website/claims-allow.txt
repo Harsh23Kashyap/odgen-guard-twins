@@ -1,0 +1,5 @@
+# Structural numbers shown in the static pages that are not measurements.
+# Publication year of the paper.
+2022
+# Version of the CC BY license named in the credits.
+4.0
